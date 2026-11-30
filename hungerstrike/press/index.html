@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+/* Optional values. A quote left null is left out of the page. */
+window.PRESS = {
+  // Elliot's reaction to Dario Amodei's November 30 essay, in his own words.
+  REACTION_QUOTE: null,
+};
+</script>
+<link rel="icon" type="image/jpeg" href="/favicon.jpeg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press: Hunger Strike at Anthropic, Day 8 | Stop The AI Race</title>
+<meta name="description" content="Press release: Elliot Callender is on day 8 of a hunger strike outside Anthropic&rsquo;s San Francisco headquarters, asking the company to stop recursive self-improvement or warn its users. November 30, 2026.">
+<meta property="og:title" content="Hunger Strike Outside Anthropic Enters Day 8">
+<meta property="og:description" content="Elliot Callender is asking Anthropic to stop recursive self-improvement or warn its users that AI might kill everyone. On day 8, Anthropic&rsquo;s CEO called full RSI &ldquo;dangerous and ill-advised.&rdquo;">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stoptherace.ai/hungerstrike/press">
+<meta property="og:image" content="https://stoptherace.ai/hungerstrike/photos/day1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stoptherace.ai/hungerstrike/photos/day1.jpg">
+<link rel="canonical" href="https://stoptherace.ai/hungerstrike/press">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HN7TDTHLH6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HN7TDTHLH6');
+</script>
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f0ece4;
+  --red: #d62828;
+  --red-glow: #ff3333;
+  --gray: #888;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Libre Baskerville', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+::selection { background: var(--red); color: var(--white); }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+a { color: var(--red); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--red-glow); text-decoration: underline; }
+
+.back-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  padding: 1.2rem 2rem;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(214,40,40,0.15);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.back-link, .nav-label {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray);
+}
+.back-link:hover { color: var(--white); text-decoration: none; }
+.nav-label { letter-spacing: 0.2em; color: rgba(240,236,228,0.4); }
+a.nav-label:hover { color: var(--white); text-decoration: none; }
+
+.press-header { padding: 8rem 2rem 3rem; text-align: center; }
+.press-label {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem;
+}
+.press-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.12; letter-spacing: -0.02em;
+  max-width: 860px; margin: 0 auto; text-wrap: balance;
+}
+.press-title .red { color: var(--red); }
+.press-sub {
+  max-width: 640px; margin: 1.4rem auto 0; font-size: 1.1rem; line-height: 1.6;
+  color: rgba(240,236,228,0.8); text-wrap: balance;
+}
+.press-date {
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--gray);
+  margin-top: 1.5rem; letter-spacing: 0.05em;
+}
+
+.press-hero-image { max-width: 620px; margin: 0 auto; padding: 0 2rem; }
+.press-hero-image img, .day img, .photo-pair img {
+  width: 100%; height: auto; display: block; border: 1px solid rgba(240,236,228,0.1);
+}
+.caption {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--gray);
+  margin-top: 0.6rem; letter-spacing: 0.03em; line-height: 1.6;
+}
+.press-hero-image .caption { text-align: center; }
+
+.press-body { max-width: 680px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.press-body p, .press-body li {
+  font-size: 1.05rem; line-height: 1.8; color: rgba(240,236,228,0.85);
+}
+.press-body p { margin-bottom: 1.5rem; }
+.press-body strong { color: var(--white); }
+.press-body h2 {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
+  margin: 3rem 0 1.2rem;
+}
+.press-body ul { margin: 0 0 1.5rem 1.2rem; }
+.press-body li { margin-bottom: 0.6rem; }
+
+.quote { margin: 2rem 0; padding-left: 1.25rem; border-left: 3px solid var(--red); }
+.quote p { margin-bottom: 0.6rem; color: var(--white); }
+.quote figcaption {
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.6;
+  color: var(--gray); letter-spacing: 0.03em;
+}
+
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 0.5rem; }
+.photo-pair img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+.about-block {
+  margin: 2.5rem 0; padding: 2rem;
+  background: rgba(214,40,40,0.04); border: 1px solid rgba(214,40,40,0.15);
+}
+.about-block h2 { margin-top: 0; }
+.about-block dt {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-top: 1rem;
+}
+.about-block dt:first-of-type { margin-top: 0; }
+.about-block dd { margin-top: 0.2rem; font-size: 1rem; line-height: 1.7; color: rgba(240,236,228,0.85); overflow-wrap: anywhere; }
+
+.contact-block { margin-top: 2.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(240,236,228,0.1); }
+.press-body .contact-block p { font-size: 0.95rem; color: rgba(240,236,228,0.7); margin-bottom: 0; }
+
+/* /hungerstrike */
+.counter {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(4rem, 18vw, 9rem); line-height: 0.95; letter-spacing: -0.03em;
+}
+.counter .red { color: var(--red); }
+.day { margin: 0 0 3rem; }
+.day h3 {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.5rem;
+  text-transform: uppercase; margin-bottom: 0.2rem;
+}
+.day .when {
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--gray);
+  letter-spacing: 0.05em; margin-bottom: 0.9rem;
+}
+.day img { max-width: 440px; margin-top: 1rem; }
+.day blockquote { padding-left: 1.25rem; border-left: 3px solid var(--red); }
+.day blockquote p { margin-bottom: 0.8rem; }
+.day blockquote p:last-child { margin-bottom: 0; }
+
+.tbd {
+  font-family: var(--font-mono); font-size: 0.85em; background: #3a1010; color: #ff8a8a;
+  border: 1px dashed #ff8a8a; padding: 0 0.3em;
+}
+.draft-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--red); color: #fff; font-family: var(--font-mono);
+  font-size: 0.75rem; text-align: center; padding: 0.5rem 1rem;
+}
+
+@media (max-width: 600px) {
+  .back-nav { padding: 1rem 1.25rem; }
+  .press-header { padding: 6.5rem 1.25rem 2.5rem; }
+  .press-hero-image { padding: 0 1.25rem; }
+  .press-body { padding: 2.5rem 1.25rem 4rem; }
+  .about-block { padding: 1.5rem 1.25rem; }
+  .photo-pair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="back-nav">
+  <a href="/hungerstrike" class="back-link">&larr; Hunger strike</a>
+  <span class="nav-label">Press</span>
+</nav>
+
+<header class="press-header">
+  <p class="press-label">For Immediate Release</p>
+  <h1 class="press-title">Hunger Strike Outside Anthropic Enters Day 8 as CEO Calls Full Recursive Self&#8209;Improvement <span class="red">&ldquo;Dangerous and Ill&#8209;Advised&rdquo;</span></h1>
+  <p class="press-sub">Elliot Callender says he will not leave until Anthropic stops using AI to build more powerful AI, or warns its users that &ldquo;AI might kill everyone.&rdquo;</p>
+  <p class="press-date">San Francisco &middot; November 30, 2026</p>
+</header>
+
+<figure class="press-hero-image">
+  <img src="../photos/day1.jpg" width="1847" height="2048" alt="Elliot Callender sits in a camping chair on the sidewalk outside Anthropic, holding a large stop sign, next to a chalkboard reading &ldquo;Hunger Strike Day 1, Ban RSI&rdquo;">
+  <figcaption class="caption">Elliot Callender on day 1 of his hunger strike outside Anthropic, San Francisco, November 23, 2026. Photo courtesy of Elliot Callender.</figcaption>
+</figure>
+
+<article class="press-body">
+
+  <p><strong>San Francisco, CA</strong> &mdash; Elliot Callender, a member of Stop the AI Race (<a href="https://stoptherace.ai">stoptherace.ai</a>), is on the eighth day of a hunger strike outside Anthropic&rsquo;s headquarters at 500 Howard Street. He began on Monday, November 23, and says he will stay until Anthropic stops recursive self-improvement (RSI), the use of AI systems to build more powerful AI, or warns its users about extinction risk from its products.</p>
+
+  <p>Today, Anthropic CEO Dario Amodei published an essay, <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">&ldquo;We Must Pace the Frontier, Part 2,&rdquo;</a> about AI models that autonomously build their successors, which he calls &ldquo;full RSI.&rdquo; AI &ldquo;may be capable of it in the near future,&rdquo; he writes, &ldquo;and I believe it would be dangerous and ill-advised for any AI company to do it.&rdquo; He proposes legislation imposing a &ldquo;waiting period&rdquo; of &ldquo;perhaps 60 to 90 days&rdquo; before a new frontier model can be used to improve the next one, and announces that Anthropic will adopt, &ldquo;as an experiment,&rdquo; a waiting period of 14 days.</p>
+
+  <p>In the same essay, Amodei writes: &ldquo;I continue to think that stopping or pausing AI development is both infeasible and undesirable.&rdquo; Callender is asking for more than a 14-day delay. His conditions for ending the strike include:</p>
+
+  <ul>
+    <li>Anthropic stops all AI R&amp;D and training, and puts at least 80% of its cash and revenue into lobbying for a treaty; or</li>
+    <li>Anthropic posts a message on all of its products with the heading &ldquo;AI might kill everyone,&rdquo; explaining the argument for extinction risk from AI; or</li>
+    <li>an AI treaty halting further AI R&amp;D and training is ratified; or</li>
+    <li>the California or US federal government uses executive powers to halt domestic AI recursive self-improvement.</li>
+  </ul>
+
+  <p>He has also said he will stop if his health deteriorates beyond limits he has set in advance. The full list of conditions is at <a href="/hungerstrike">stoptherace.ai/hungerstrike</a>.</p>
+
+  <figure class="quote">
+    <blockquote><p>&ldquo;They should stop doing RSI, put all of their money into lobbying for a bilateral AI treaty, and directly warn their users about their product.&rdquo;</p></blockquote>
+    <figcaption>Elliot Callender, <a href="https://x.com/ElliotC1/status/2124974551838974403" target="_blank" rel="noopener">day 1</a></figcaption>
+  </figure>
+
+  <figure class="quote" id="reaction">
+    <blockquote><p data-v="REACTION_QUOTE"></p></blockquote>
+    <figcaption>Elliot Callender, on Amodei&rsquo;s essay</figcaption>
+  </figure>
+
+  <p>On day 3, Callender was joined by Parker, who fasted in solidarity for four days. More people have joined since, and one of them, Kai Manangon, has said he wants to stay for several weeks. On Thanksgiving, day 4, supporters sat with Callender at a table of empty plates on the sidewalk outside the building. Callender says he has spoken with several Anthropic employees, who were &ldquo;receptive and supportive of the message.&rdquo;</p>
+
+  <div class="photo-pair">
+    <a href="../photos/day4.jpg" target="_blank" rel="noopener"><img src="../photos/day4.jpg" loading="lazy" alt="Supporters seated at a long table on the sidewalk outside Anthropic hold up empty paper plates reading &ldquo;Stop RSI&rdquo; and &ldquo;Ban RSI&rdquo;, behind a chalkboard reading &ldquo;Hunger Strike Day 4&rdquo;"></a>
+    <a href="../photos/day5.jpg" target="_blank" rel="noopener"><img src="../photos/day5.jpg" loading="lazy" alt="Elliot Callender stands between two supporters holding paper plates reading &ldquo;Day 2&rdquo; and &ldquo;Day 3&rdquo;, behind a chalkboard reading &ldquo;Hunger Strike Day 5, Ban RSI&rdquo;"></a>
+  </div>
+  <p class="caption">Thanksgiving, day 4 (left), and day 5 (right). Photos courtesy of Elliot Callender.</p>
+
+  <figure class="quote">
+    <blockquote><p>&ldquo;I hope Anthropic spends the relatively minor resources to warn their approximately quarter billion users about extinction risk from AI, so that I can move to their competitor OpenAI early with the same demand. It would be bad press for Anthropic if I had to go 40+ days to pressure them.&rdquo;</p></blockquote>
+    <figcaption>Elliot Callender, <a href="https://x.com/ElliotC1/status/2125689373337489419" target="_blank" rel="noopener">day 3</a></figcaption>
+  </figure>
+
+  <p>The strike began four days after more than 200 people <a href="/banrsi/press">rallied outside Anthropic</a> on the day of its IPO to demand a ban on recursive self-improvement, and nine days after more than 1,000 people marched in six countries for an AI treaty. It is the second hunger strike outside Anthropic: in September 2025, Guido Reichstadter went on hunger strike outside Anthropic while Micha&euml;l Trazzi, who now leads Stop the AI Race, did the same outside Google DeepMind in London (<a href="https://www.theverge.com/ai-artificial-intelligence/778773/the-hunger-strike-to-end-ai-anthropic-google-deepmind-agi" target="_blank" rel="noopener">The Verge</a>).</p>
+
+  <p><strong>Next:</strong> Stop the AI Race will hold a rally in front of Anthropic on Thursday, December 17, at 5pm PT.</p>
+
+  <div class="about-block">
+    <h2>Details</h2>
+    <dl>
+      <dt>What</dt>
+      <dd>Hunger strike asking Anthropic to stop recursive self-improvement or warn its users</dd>
+      <dt>Who</dt>
+      <dd>Elliot Callender, Stop the AI Race (<a href="https://x.com/ElliotC1" target="_blank" rel="noopener">@ElliotC1</a>)</dd>
+      <dt>Since</dt>
+      <dd>Monday, November 23, 2026. Day 8 on November 30.</dd>
+      <dt>Where</dt>
+      <dd>Outside Anthropic, <a href="https://www.google.com/maps/search/?api=1&amp;query=500+Howard+St+San+Francisco+CA" target="_blank" rel="noopener">500 Howard St, San Francisco</a></dd>
+      <dt>Daily updates</dt>
+      <dd><a href="https://x.com/ElliotC1" target="_blank" rel="noopener">@ElliotC1 on X</a> &middot; <a href="/hungerstrike">stoptherace.ai/hungerstrike</a></dd>
+      <dt>Photos</dt>
+      <dd>Above, courtesy of Elliot Callender. More on request.</dd>
+    </dl>
+  </div>
+
+  <div class="contact-block">
+    <h2>Contact</h2>
+    <p>
+      Stop the AI Race: <a href="mailto:press@stoptherace.ai">press@stoptherace.ai</a>.<br>
+      Elliot Callender, Kai Manangon and Micha&euml;l Trazzi are available for interviews. Elliot and Kai are outside Anthropic at 500 Howard St.<br>
+      To arrange an interview: Micha&euml;l Trazzi, mtrazzi.99 on Signal.
+    </p>
+  </div>
+
+</article>
+
+<script>
+(() => {
+  const P = window.PRESS, open = [];
+  document.querySelectorAll('[data-v]').forEach(el => {
+    const k = el.dataset.v, v = P[k];
+    if (v) { el.textContent = `“${v}”`; return; }
+    el.closest('figure').remove();   // no quote yet: leave the block out
+  });
+})();
+</script>
+
+</body>
+</html>
