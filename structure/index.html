@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/jpeg" href="/favicon.jpeg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Structure — Stop The AI Race</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HN7TDTHLH6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HN7TDTHLH6');
+</script>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ece4;
+    --red: #d62828;
+    --gray: #888;
+    --font-display: 'Outfit', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --bar: 52px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-display);
+  }
+
+  /* ---- TOOLBAR ---- */
+  .bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--bar);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    background: rgba(10, 10, 10, 0.92);
+    border-bottom: 1px solid #222;
+  }
+
+  .bar a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .bar a:hover { color: var(--red); }
+
+  .bar h1 {
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .bar h1 .red { color: var(--red); }
+
+  .bar .hint {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--gray);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar .tools {
+    margin-left: auto;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .bar button {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: #161616;
+    border: 1px solid #333;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 0.7rem;
+    cursor: pointer;
+  }
+
+  .bar button:hover { border-color: var(--red); color: var(--red); }
+
+  @media (max-width: 760px) {
+    .bar .hint, .bar a { display: none; }
+  }
+
+  /* ---- BOARD ---- */
+  #board {
+    position: fixed;
+    top: var(--bar); left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    background-image: radial-gradient(#262626 1px, transparent 1px);
+  }
+
+  #board.panning { cursor: grabbing; }
+
+  #world {
+    position: absolute;
+    left: 0; top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  #wires {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1px; height: 1px;
+    overflow: visible;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  #wires path.wire {
+    fill: none;
+    stroke: #8a8580;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .node {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 22px;
+    line-height: 1.35;
+    white-space: pre-line;
+    border: 3px solid;
+    border-radius: 6px;
+    cursor: grab;
+    transition: box-shadow 0.15s;
+  }
+
+  .node.dragging {
+    cursor: grabbing;
+    box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.9);
+  }
+
+  .node.left {
+    text-align: left;
+    justify-content: flex-start;
+    padding: 28px 32px;
+  }
+
+  .node.ellipse { border-radius: 50%; }
+
+  .node.text {
+    border: none;
+    background: none;
+    font-size: 38px;
+  }
+
+  .k-red          { background: #3a1414; border-color: #d62828; }
+  .k-purple-solid { background: #6d3df5; border-color: #9a7bff; color: #fff; font-weight: 600; }
+  .k-purple       { background: #2a1f4d; border-color: #8b5cf6; }
+  .k-blue-solid   { background: #1e88e5; border-color: #6bb8ff; color: #fff; font-weight: 600; }
+  .k-blue         { background: #12304d; border-color: #3fa9f5; }
+  .k-green        { background: #143222; border-color: #4caf72; }
+  .k-gray         { background: #1c1c1c; border-color: #4a4a4a; color: #cfcbc3; }
+  .k-yellow       { background: #332a10; border-color: #d9a520; }
+  .k-white        { background: var(--white); border-color: #fff; color: var(--black); }
+  .k-orange       { background: #f59331; border-color: #ffb866; color: var(--black); font-weight: 600; }
+
+  /* Frames are the big background panels; they move by their handle and carry what sits on them */
+  .frame {
+    position: absolute;
+    z-index: 1;
+    background: #121212;
+    border: 2px solid #2c2c2c;
+    border-radius: 10px;
+  }
+
+  .frame.group {
+    z-index: 2;
+    background: rgba(139, 92, 246, 0.13);
+    border-color: rgba(139, 92, 246, 0.55);
+  }
+
+  .frame .handle {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 36px 24px 20px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    cursor: grab;
+  }
+
+  .frame.group .handle {
+    right: auto;
+    padding: 8px 14px;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: rgba(190, 165, 255, 0.8);
+  }
+
+  .frame.dragging .handle { cursor: grabbing; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a href="/">&larr; stoptherace.ai</a>
+  <h1>STAIR <span class="red">Structure</span></h1>
+  <span class="hint">Drag boxes to rearrange. Changes stay in your browser.</span>
+  <div class="tools">
+    <button id="zoom-out" aria-label="Zoom out">&minus;</button>
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+    <button id="fit">Fit</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+
+<div id="board">
+  <div id="world">
+    <svg id="wires" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M2,1.5 L10,6 L2,10.5" fill="none" stroke="#8a8580" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---- DATA ----
+  // [id, x, y, w, h, kind, text, extra classes]
+  const SECTIONS = {
+    org: { dy: 0, nodes: [
+      ['f-org', -1920, -1380, 2112, 1320, 'frame', 'STAIR Organization Structure'],
+      ['f-teams', -1856, -888, 1280, 765, 'group', '⠿'],
+      ['founder', -1408, -1154, 320, 176, 'red', 'Founder (Michael)'],
+      ['founder-note', -1064, -1154, 632, 176, 'gray', 'coordinate team leads\n\nresponsible for compliance, funding, external communication'],
+      ['team-leads', -1400, -853, 312, 122, 'purple-solid', 'Team Leads'],
+      ['lead-press', -1840, -683, 176, 96, 'purple-solid', 'Tanya'],
+      ['team-press', -1840, -587, 176, 176, 'purple', 'Press'],
+      ['lead-social', -1637, -683, 232, 96, 'red', 'Michael'],
+      ['team-social', -1637, -587, 232, 176, 'purple', 'Social Media'],
+      ['lead-logistics', -1378, -683, 176, 96, 'red', 'Michael'],
+      ['team-logistics', -1378, -587, 176, 176, 'purple', 'Logistics'],
+      ['lead-strategy', -1175, -683, 176, 96, 'purple-solid', 'Clara'],
+      ['team-strategy', -1175, -587, 176, 176, 'purple', 'Strategy'],
+      ['lead-website', -972, -683, 176, 96, 'red', 'Ronak'],
+      ['team-website', -972, -587, 176, 176, 'purple', 'Website'],
+      ['lead-design', -769, -683, 176, 96, 'purple-solid', 'Nico'],
+      ['team-design', -769, -587, 176, 176, 'purple', 'Design'],
+      ['kai', -1713, -347, 176, 96, 'blue', 'Kai'],
+      ['filming', -1713, -251, 176, 96, 'purple', 'Filming'],
+      ['michael-editing', -1505, -347, 176, 96, 'red', 'Michael'],
+      ['editing', -1505, -251, 176, 96, 'purple', 'Editing'],
+      ['core', -544, -888, 704, 96, 'blue-solid', 'Core volunteers'],
+      ['v-edwin', -544, -779, 340, 96, 'blue', 'Edwin Kite'],
+      ['v-sophia', -180, -779, 340, 96, 'blue', 'Sophia Stanzo'],
+      ['v-thomas', -544, -670, 340, 96, 'blue', 'Thomas White'],
+      ['v-shri', -180, -670, 340, 96, 'blue', 'Shri Samson'],
+      ['v-niki', -544, -554, 340, 96, 'blue', 'Niki Dupuis'],
+      ['v-steven', -180, -552, 340, 96, 'blue', 'Steven Okada'],
+      ['campaign', -544, -433, 704, 96, 'gray', 'campaign: Occupy OpenAI / Hunger Strike'],
+      ['v-elliot', -544, -324, 340, 96, 'blue', 'Elliot Calender'],
+      ['v-dony', -180, -324, 340, 96, 'blue', 'Dony Christie'],
+      ['v-parker', -544, -215, 340, 96, 'blue', 'Parker'],
+      ['v-eli', -180, -215, 340, 96, 'blue', 'Eli'],
+    ]},
+    comms: { dy: 281, nodes: [
+      ['f-comms', 256, -1661, 1424, 988, 'frame', 'STAIR Communications'],
+      ['signal', 296, -1540, 1344, 100, 'gray', 'All chats are on Signal', 'text'],
+      ['c-working', 361, -1303, 306, 308, 'orange', 'Working groups', 'ellipse'],
+      ['c-general', 811, -1304, 306, 309, 'red', 'General Chats', 'ellipse'],
+      ['c-team', 1261, -1304, 306, 309, 'purple-solid', 'Team\nChats', 'ellipse'],
+      ['c-working-note', 322, -970, 384, 176, 'gray', 'Working groups are for specific weekly projects we have during our weekly calls'],
+      ['c-general-note', 772, -968, 384, 176, 'gray', 'Discussion Signal chat where everyone can talk'],
+      ['c-team-note', 1222, -964, 384, 176, 'gray', 'Team Chats for people who have been vetted and are now part of a team'],
+    ]},
+    roles: { dy: -176, nodes: [
+      ['f-roles', -1920, 180, 2112, 1401, 'frame', 'STAIR Roles'],
+      ['r-staff', -1888, 320, 384, 96, 'red', 'STAIR Staff'],
+      ['r-staff-desc', -1888, 429, 384, 480, 'gray', 'paid\n\nfull-time (W2) or contractors\n\nreport to Michael'],
+      ['r-staff-ft', -1888, 922, 384, 96, 'red', 'Full-time: Michael'],
+      ['r-staff-ct', -1888, 1031, 384, 96, 'red', 'Contractors: Ronak'],
+      ['r-leads', -1472, 320, 384, 96, 'purple', 'STAIR Team Leads'],
+      ['r-leads-desc', -1472, 429, 384, 480, 'gray', 'responsible for one of the teams (see above)'],
+      ['r-vol', -1056, 320, 384, 96, 'blue', 'STAIR Volunteers'],
+      ['r-vol-desc', -1056, 429, 384, 480, 'gray', 'are available to do STAIR work several hours a week\n\nhave filled a volunteer form\n\nhave done a 1o1 call with a STAIR Staff or a Volunteer Lead\n\nhave signed a volunteer agreement'],
+      ['r-vol-team', -1056, 922, 384, 96, 'blue', 'Part of a team'],
+      ['r-vol-noteam', -1056, 1031, 384, 96, 'blue', 'Not part of a team'],
+      ['r-members', -640, 320, 384, 96, 'green', 'STAIR Members'],
+      ['r-members-desc', -640, 429, 384, 480, 'gray', 'agree with our core principles'],
+      ['r-community', -224, 320, 384, 96, 'white', 'STAIR Community Members'],
+      ['r-community-desc', -224, 429, 384, 480, 'gray', 'people who follow our socials, are in our group chats, or have attended our events, but are not formal members'],
+      ['principles', -640, 973, 800, 560, 'green', 'core principles\n\nWe believe that AI development could pose an existential threat to humanity.\n\nWe believe that using AI to build better AI accelerates this development, and should be banned by treaty.\n\nWe believe that AI companies in a race won’t stop on their own, but they can act now to push for a treaty.\n\nWe believe that non-violent lawful protests outside AI companies have the power to influence their leadership and world leaders.', 'left'],
+    ]},
+  };
+
+  const WIRES = [
+    ['founder', 'f-teams'],
+    ['team-leads', 'lead-press'],
+    ['team-leads', 'lead-social'],
+    ['team-leads', 'lead-logistics'],
+    ['team-leads', 'lead-strategy'],
+    ['team-leads', 'lead-website'],
+    ['team-leads', 'lead-design'],
+    ['team-leads', 'core'],
+    ['team-social', 'kai'],
+    ['team-social', 'michael-editing'],
+    ['c-general', 'c-team'],
+    ['r-members-desc', 'principles'],
+  ];
+
+  const STORE = 'stair-structure-v2';
+  const board = document.getElementById('board');
+  const world = document.getElementById('world');
+  const wires = document.getElementById('wires');
+
+  // ---- BUILD ----
+  const nodes = {};
+  const order = [];
+  for (const s of Object.values(SECTIONS)) {
+    for (const [id, x, y, w, h, kind, text, extra] of s.nodes) {
+      const isFrame = kind === 'frame' || kind === 'group';
+      const el = document.createElement('div');
+      el.dataset.id = id;
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      if (isFrame) {
+        el.className = 'frame' + (kind === 'group' ? ' group' : '');
+        const handle = document.createElement('div');
+        handle.className = 'handle';
+        handle.dataset.handle = '';
+        handle.textContent = text;
+        el.appendChild(handle);
+      } else {
+        el.className = 'node k-' + kind + (extra ? ' ' + extra : '');
+        el.dataset.handle = '';
+        el.textContent = text;
+      }
+      world.appendChild(el);
+      nodes[id] = { id, x, y: y + s.dy, x0: x, y0: y + s.dy, w, h, isFrame, el };
+      order.push(id);
+    }
+  }
+
+  const wireEls = WIRES.map(() => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('class', 'wire');
+    p.setAttribute('marker-end', 'url(#arrow)');
+    wires.appendChild(p);
+    return p;
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+    for (const id in saved) {
+      if (nodes[id] && Array.isArray(saved[id])) { nodes[id].x = +saved[id][0] || 0; nodes[id].y = +saved[id][1] || 0; }
+    }
+  } catch (e) {}
+
+  function save() {
+    const out = {};
+    for (const id of order) {
+      const n = nodes[id];
+      if (n.x !== n.x0 || n.y !== n.y0) out[id] = [Math.round(n.x), Math.round(n.y)];
+    }
+    try { localStorage.setItem(STORE, JSON.stringify(out)); } catch (e) {}
+  }
+
+  function place(n) {
+    n.el.style.left = n.x + 'px';
+    n.el.style.top = n.y + 'px';
+  }
+
+  // ---- CONNECTORS ----
+  const box = n => ({ l: n.x, t: n.y, r: n.x + n.w, b: n.y + n.h, cx: n.x + n.w / 2, cy: n.y + n.h / 2 });
+
+  function route(a, b) {
+    if (b.t >= a.b || b.b <= a.t) {
+      const down = b.t >= a.b;
+      const sy = down ? a.b : a.t, ty = down ? b.t : b.b;
+      const o0 = Math.max(a.l, b.l), o1 = Math.min(a.r, b.r);
+      if (o1 - o0 > 24) { const x = (o0 + o1) / 2; return [[x, sy], [x, ty]]; }
+      const my = (sy + ty) / 2;
+      return [[a.cx, sy], [a.cx, my], [b.cx, my], [b.cx, ty]];
+    }
+    if (b.l >= a.r || b.r <= a.l) {
+      const right = b.l >= a.r;
+      const sx = right ? a.r : a.l, tx = right ? b.l : b.r;
+      const o0 = Math.max(a.t, b.t), o1 = Math.min(a.b, b.b);
+      if (o1 - o0 > 24) { const y = (o0 + o1) / 2; return [[sx, y], [tx, y]]; }
+      const mx = (sx + tx) / 2;
+      return [[sx, a.cy], [mx, a.cy], [mx, b.cy], [tx, b.cy]];
+    }
+    return null;
+  }
+
+  function pathFor(pts) {
+    let d = 'M' + pts[0][0] + ',' + pts[0][1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1], [cx, cy] = pts[i], [nx, ny] = pts[i + 1];
+      const r = Math.min(18, Math.hypot(cx - px, cy - py) / 2, Math.hypot(nx - cx, ny - cy) / 2);
+      const ax = cx + Math.sign(px - cx) * r, ay = cy + Math.sign(py - cy) * r;
+      const bx = cx + Math.sign(nx - cx) * r, by = cy + Math.sign(ny - cy) * r;
+      d += ' L' + ax + ',' + ay + ' Q' + cx + ',' + cy + ' ' + bx + ',' + by;
+    }
+    const last = pts[pts.length - 1];
+    return d + ' L' + last[0] + ',' + last[1];
+  }
+
+  function drawWires() {
+    WIRES.forEach(([from, to], i) => {
+      const pts = route(box(nodes[from]), box(nodes[to]));
+      wireEls[i].setAttribute('d', pts ? pathFor(pts) : '');
+      wireEls[i].style.display = pts ? '' : 'none';
+    });
+  }
+
+  // ---- VIEW ----
+  const view = { x: 0, y: 0, s: 1 };
+  const MIN = 0.08, MAX = 3;
+
+  function applyView() {
+    world.style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.s + ')';
+    const g = 40 * view.s * (view.s < 0.3 ? 4 : 1);
+    board.style.backgroundSize = g + 'px ' + g + 'px';
+    board.style.backgroundPosition = view.x + 'px ' + view.y + 'px';
+  }
+
+  function zoomAt(px, py, factor) {
+    const s = Math.min(MAX, Math.max(MIN, view.s * factor));
+    view.x = px - (px - view.x) * (s / view.s);
+    view.y = py - (py - view.y) * (s / view.s);
+    view.s = s;
+    applyView();
+  }
+
+  function fit(ids) {
+    let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    for (const id of ids) {
+      const n = nodes[id];
+      l = Math.min(l, n.x); t = Math.min(t, n.y);
+      r = Math.max(r, n.x + n.w); b = Math.max(b, n.y + n.h);
+    }
+    const W = board.clientWidth, H = board.clientHeight, pad = Math.min(40, W * 0.04);
+    const s = Math.min(MAX, Math.max(MIN, Math.min((W - 2 * pad) / (r - l), (H - 2 * pad) / (b - t))));
+    view.s = s;
+    view.x = (W - (r - l) * s) / 2 - l * s;
+    view.y = Math.max(pad, (H - (b - t) * s) / 2) - t * s;
+    applyView();
+  }
+
+  // ---- POINTERS ----
+  const pointers = new Map();
+  let mode = null; // {type:'pan'|'drag'|'pinch', ...}
+  let zTop = 10;
+
+  const local = e => {
+    const r = board.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  function endDrag() {
+    if (mode && mode.type === 'drag') {
+      mode.node.el.classList.remove('dragging');
+      save();
+    }
+    board.classList.remove('panning');
+  }
+
+  function startPinch() {
+    endDrag();
+    const [a, b] = [...pointers.values()];
+    mode = {
+      type: 'pinch',
+      dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      s: view.s,
+      wx: ((a.x + b.x) / 2 - view.x) / view.s,
+      wy: ((a.y + b.y) / 2 - view.y) / view.s,
+    };
+  }
+
+  board.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const p = local(e);
+    pointers.set(e.pointerId, p);
+    board.setPointerCapture(e.pointerId);
+    if (pointers.size === 2) return startPinch();
+    if (pointers.size > 2) return;
+
+    const handle = e.target.closest('[data-handle]');
+    if (handle) {
+      const node = nodes[handle.closest('[data-id]').dataset.id];
+      let group = [node];
+      if (node.isFrame) {
+        // A frame carries everything sitting fully on it
+        const f = box(node);
+        for (const id of order) {
+          const n = nodes[id];
+          if (n === node) continue;
+          const c = box(n);
+          if (c.l >= f.l && c.r <= f.r && c.t >= f.t && c.b <= f.b) group.push(n);
+        }
+      } else {
+        node.el.style.zIndex = ++zTop;
+      }
+      node.el.classList.add('dragging');
+      mode = { type: 'drag', node, group: group.map(n => ({ n, x: n.x, y: n.y })), px: p.x, py: p.y };
+    } else {
+      mode = { type: 'pan', px: p.x, py: p.y, vx: view.x, vy: view.y };
+      board.classList.add('panning');
+    }
+  });
+
+  board.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId) || !mode) return;
+    const p = local(e);
+    pointers.set(e.pointerId, p);
+
+    if (mode.type === 'pinch' && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const s = Math.min(MAX, Math.max(MIN, mode.s * Math.hypot(a.x - b.x, a.y - b.y) / mode.dist));
+      view.s = s;
+      view.x = (a.x + b.x) / 2 - mode.wx * s;
+      view.y = (a.y + b.y) / 2 - mode.wy * s;
+      applyView();
+    } else if (mode.type === 'pan') {
+      view.x = mode.vx + p.x - mode.px;
+      view.y = mode.vy + p.y - mode.py;
+      applyView();
+    } else if (mode.type === 'drag') {
+      const dx = (p.x - mode.px) / view.s, dy = (p.y - mode.py) / view.s;
+      for (const g of mode.group) {
+        g.n.x = g.x + dx;
+        g.n.y = g.y + dy;
+        place(g.n);
+      }
+      drawWires();
+    }
+  });
+
+  function release(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (mode && mode.type === 'pinch' && pointers.size === 1) {
+      const p = [...pointers.values()][0];
+      mode = { type: 'pan', px: p.x, py: p.y, vx: view.x, vy: view.y };
+      return;
+    }
+    if (pointers.size === 0) {
+      endDrag();
+      mode = null;
+    }
+  }
+
+  board.addEventListener('pointerup', release);
+  board.addEventListener('pointercancel', release);
+
+  board.addEventListener('wheel', e => {
+    e.preventDefault();
+    const p = local(e);
+    if (e.ctrlKey || e.metaKey) {
+      zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.01));
+    } else {
+      view.x -= e.deltaX;
+      view.y -= e.deltaY;
+      applyView();
+    }
+  }, { passive: false });
+
+  // Safari pinch on trackpad
+  let gestureScale = 1;
+  board.addEventListener('gesturestart', e => { e.preventDefault(); gestureScale = 1; });
+  board.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    const p = local(e);
+    zoomAt(p.x, p.y, e.scale / gestureScale);
+    gestureScale = e.scale;
+  });
+
+  // ---- TOOLBAR ----
+  const centre = () => [board.clientWidth / 2, board.clientHeight / 2];
+  document.getElementById('zoom-in').onclick = () => zoomAt(...centre(), 1.3);
+  document.getElementById('zoom-out').onclick = () => zoomAt(...centre(), 1 / 1.3);
+  document.getElementById('fit').onclick = () => fit(order);
+  document.getElementById('reset').onclick = () => {
+    for (const id of order) {
+      const n = nodes[id];
+      n.x = n.x0; n.y = n.y0;
+      if (!n.isFrame) n.el.style.zIndex = '';
+      place(n);
+    }
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    drawWires();
+    fit(order);
+  };
+
+  // ---- INIT ----
+  order.forEach(id => place(nodes[id]));
+  drawWires();
+  fit(order);
+  if (view.s < 0.32) fit(['f-org']);
+})();
+</script>
+
+</body>
+</html>
