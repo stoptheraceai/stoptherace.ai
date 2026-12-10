@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/jpeg" href="/favicon.jpeg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — Stop The AI Race</title>
+<meta property="og:title" content="Resources — Stop The AI Race">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stoptherace.ai/resources">
+<meta property="og:image" content="https://stoptherace.ai/stoptheairace.avif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stoptherace.ai/stoptheairace.avif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HN7TDTHLH6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HN7TDTHLH6');
+</script>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ece4;
+    --red: #d62828;
+    --gray: #888;
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Libre Baskerville', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--red); color: var(--white); }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  .page-header { padding: 6rem 2rem 2rem; text-align: center; }
+
+  .page-header h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--red);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: var(--red); }
+
+  main { max-width: 680px; margin: 0 auto; padding: 1rem 2rem 6rem; }
+
+  .group { margin-top: 2.75rem; }
+
+  .group h2 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(214, 40, 40, 0.35);
+  }
+
+  .group ul { list-style: none; }
+
+  .group a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.85rem 0.5rem;
+    border-bottom: 1px solid rgba(240, 236, 228, 0.08);
+    color: var(--white);
+    text-decoration: none;
+    transition: background 0.2s, padding 0.2s;
+  }
+
+  .group a:hover { background: rgba(214, 40, 40, 0.08); padding-left: 0.9rem; }
+
+  .t { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+
+  .u {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-align: right;
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+  }
+
+  .group a:hover .u { color: var(--red); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    main { padding: 1rem 1.25rem 5rem; }
+    .group a { flex-direction: column; gap: 0.2rem; }
+    .u { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <a href="/" class="back-link">&larr; stoptherace.ai</a>
+  <h1>Resources</h1>
+</header>
+
+<main>
+  <section class="group reveal">
+    <h2>Website</h2>
+    <ul>
+      <li><a href="/"><span class="t">Stop The AI Race</span><span class="u">stoptherace.ai</span></a></li>
+      <li><a href="/join"><span class="t">Join the Movement</span><span class="u">stoptherace.ai/join</span></a></li>
+      <li><a href="/takeaction"><span class="t">Take Action</span><span class="u">stoptherace.ai/takeaction</span></a></li>
+      <li><a href="/grow"><span class="t">Grow the Movement</span><span class="u">stoptherace.ai/grow</span></a></li>
+      <li><a href="/calendar"><span class="t">Calendar</span><span class="u">stoptherace.ai/calendar</span></a></li>
+      <li><a href="/masscall"><span class="t">Weekly call</span><span class="u">stoptherace.ai/masscall</span></a></li>
+      <li><a href="/volunteer"><span class="t">Volunteer form</span><span class="u">stoptherace.ai/volunteer</span></a></li>
+      <li><a href="/jobs"><span class="t">Jobs</span><span class="u">stoptherace.ai/jobs</span></a></li>
+      <li><a href="/merch"><span class="t">Merch</span><span class="u">stoptherace.ai/merch</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>City Signal chats</h2>
+    <ul>
+      <li><a href="/sf"><span class="t">San Francisco</span><span class="u">stoptherace.ai/sf</span></a></li>
+      <li><a href="/dc"><span class="t">Washington, DC</span><span class="u">stoptherace.ai/dc</span></a></li>
+      <li><a href="/nyc"><span class="t">New York</span><span class="u">stoptherace.ai/nyc</span></a></li>
+      <li><a href="/la"><span class="t">Los Angeles</span><span class="u">stoptherace.ai/la</span></a></li>
+      <li><a href="/chicago"><span class="t">Chicago</span><span class="u">stoptherace.ai/chicago</span></a></li>
+      <li><a href="/philadelphia"><span class="t">Philadelphia</span><span class="u">stoptherace.ai/philadelphia</span></a></li>
+      <li><a href="/berlin"><span class="t">Berlin</span><span class="u">stoptherace.ai/berlin</span></a></li>
+      <li><a href="/seattle"><span class="t">Seattle</span><span class="u">stoptherace.ai/seattle</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Working groups</h2>
+    <ul>
+      <li><a href="/california-working-group"><span class="t">California working group</span><span class="u">stoptherace.ai/california-working-group</span></a></li>
+      <li><a href="/federal-working-group"><span class="t">Federal working group</span><span class="u">stoptherace.ai/federal-working-group</span></a></li>
+      <li><a href="/pressuring-labs-working-group"><span class="t">Pressuring labs working group</span><span class="u">stoptherace.ai/pressuring-labs-working-group</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Blog</h2>
+    <ul>
+      <li><a href="https://stoptheairace.substack.com/" target="_blank" rel="noopener"><span class="t">Stop The AI Race blog</span><span class="u">stoptheairace.substack.com</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Documents</h2>
+    <ul>
+      <li><a href="/calldoc"><span class="t">Weekly Call Action Doc</span><span class="u">stoptherace.ai/calldoc</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Press</h2>
+    <ul>
+      <li><a href="/press"><span class="t">Press coverage</span><span class="u">stoptherace.ai/press</span></a></li>
+      <li><a href="/mediakit"><span class="t">Media kit</span><span class="u">stoptherace.ai/mediakit</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Current Campaigns / Future Protests</h2>
+    <ul>
+      <li><a href="/hungerstrike"><span class="t">(Current) Hunger Strike at Anthropic</span><span class="u">stoptherace.ai/hungerstrike</span></a></li>
+      <li><a href="https://aitreaty.now/" target="_blank" rel="noopener"><span class="t">(Future) AI Treaty March 2027</span><span class="u">aitreaty.now</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Previous Campaigns / Protests</h2>
+    <ul>
+      <li><a href="/occupy"><span class="t">Occupy OpenAI</span><span class="u">stoptherace.ai/occupy</span></a></li>
+      <li><a href="https://theprotest.ai/" target="_blank" rel="noopener"><span class="t">The AI Protest (July 11)</span><span class="u">theprotest.ai</span></a></li>
+      <li><a href="https://aitreatymarch.org/" target="_blank" rel="noopener"><span class="t">The AI Treaty March (Nov 14)</span><span class="u">aitreatymarch.org</span></a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Community</h2>
+    <ul>
+      <li><a href="/signal"><span class="t">Signal group</span><span class="u">stoptherace.ai/signal</span></a></li>
+      <li><a href="/discussion"><span class="t">Signal discussion group</span><span class="u">stoptherace.ai/discussion</span></a></li>
+      <li><a href="https://luma.com/stop-the-ai-race" target="_blank" rel="noopener"><span class="t">Events on Luma</span><span class="u">luma.com/stop-the-ai-race</span></a></li>
+      <li><a href="https://www.instagram.com/stoptherace.ai" target="_blank" rel="noopener"><span class="t">Instagram</span><span class="u">instagram.com/stoptherace.ai</span></a></li>
+      <li><a href="https://www.tiktok.com/@stoptherace.ai" target="_blank" rel="noopener"><span class="t">TikTok</span><span class="u">tiktok.com/@stoptherace.ai</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
