@@ -55,7 +55,7 @@
     "currency": "USD",
     "value": { "@type": "QuantitativeValue", "minValue": 100000, "unitText": "YEAR" }
   },
-  "directApply": false
+  "directApply": true
 }
 </script>
 <style>
@@ -97,6 +97,8 @@
 
   .end { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(214,40,40,0.3); }
   .end h2 { color: var(--gray); margin: 3rem 0 1rem; font-weight: 400; }
+  .end h2:first-child { margin-top: 0; }
+  #apply { scroll-margin-top: 2rem; }
   .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
   .others a { display: block; padding: 1.25rem 1.5rem; border: 1px solid rgba(214,40,40,0.25); text-decoration: none; transition: border-color 0.2s; }
   .others a:hover { border-color: var(--red); color: var(--white); }
@@ -134,7 +136,7 @@
     <span class="kicker mono">Stop The AI Race · Now hiring</span>
     <h1 style="view-transition-name: title-generalist;">Generalist / Unusual Talent</h1>
     <div class="chips mono"><span>$100k+/year</span><span>SF or remote</span><span>Full-time or contract</span><span>Rolling</span></div>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">Apply &rarr;</a>
+    <a class="btn" href="#apply">Apply &rarr;</a>
 
     <div class="content">
       <h3>About us</h3>
@@ -174,11 +176,13 @@
       <p>Full-time W-2 for exceptional candidates, $100,000+/year with significant adjustments for experience and fit. Contract, part-time and project-based arrangements are also possible. Based in San Francisco; remote is possible. Applications are reviewed on a rolling basis. W-2 applicants must be authorized to work in the US; we can&rsquo;t sponsor visas.</p>
 
       <h3>How to apply</h3>
-      <p>Get in touch directly: apply through <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">our application form</a>, or email <a href="mailto:hiring@stoptherace.ai?subject=Generalist">hiring@stoptherace.ai</a> with &ldquo;Generalist&rdquo; in the subject line. Tell us what you&rsquo;re exceptional at, link to something you&rsquo;ve done, and say what you&rsquo;d want to work on with us.</p>
+      <p>Get in touch directly: apply with <a href="#apply">the form below</a>, or email <a href="mailto:hiring@stoptherace.ai?subject=Generalist">hiring@stoptherace.ai</a> with &ldquo;Generalist&rdquo; in the subject line. Tell us what you&rsquo;re exceptional at, link to something you&rsquo;ve done, and say what you&rsquo;d want to work on with us.</p>
     </div>
 
     <div class="end">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">Apply for this role &rarr;</a>
+      <h2 class="mono" id="apply">Apply for this role</h2>
+      <div data-stoptherace-apply="generalist"><p class="mono">Loading the application form&hellip; If it doesn&rsquo;t appear, email <a href="mailto:hiring@stoptherace.ai">hiring@stoptherace.ai</a>.</p></div>
+      <script src="https://stair-admin.fly.dev/embed.js" defer></script>
       <h2 class="mono">Other open roles</h2>
       <div class="others"><a href="/jobs/organizing-operations-lead"><b>Organizing &amp; Operations Lead</b><span class="mono">San Francisco · $100k+</span></a><a href="/jobs/media-lead"><b>Media Lead</b><span class="mono">San Francisco or remote · $100k+</span></a><a href="/jobs/chief-of-staff"><b>Chief of Staff</b><span class="mono">San Francisco or remote · $100k+</span></a></div>
     </div>
