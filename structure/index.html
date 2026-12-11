@@ -233,6 +233,123 @@
   }
 
   .frame.dragging .handle { cursor: grabbing; }
+
+  /* ---- SIGN-UPS ---- */
+  .node.joinable { flex-direction: column; }
+
+  .node .members {
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 22px;
+    color: #cfc4f5;
+  }
+
+  .node .members:not(:empty) { margin-top: 6px; }
+
+  .node .members div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .node .members .more { color: var(--gray); }
+
+  .node .join {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 26px; height: 26px;
+    padding: 0;
+    font: 600 18px/1 var(--font-mono);
+    color: var(--white);
+    background: rgba(10, 10, 10, 0.55);
+    border: 1px solid #8b5cf6;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .node .join:hover { background: #6d3df5; }
+
+  #join {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  #join[hidden] { display: none; }
+
+  #join form {
+    width: 100%;
+    max-width: 380px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 1.4rem;
+    background: #141414;
+    border: 1px solid #333;
+  }
+
+  #join h2 {
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+
+  #join ul {
+    list-style: none;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  #join ul:empty { display: none; }
+
+  #join input {
+    width: 100%;
+    height: 44px;
+    padding: 0 0.8rem;
+    margin-bottom: 0.8rem;
+    font: 16px var(--font-display);
+    color: var(--white);
+    background: var(--black);
+    border: 1px solid #444;
+    border-radius: 0;
+  }
+
+  #join input:focus { outline: none; border-color: var(--red); }
+
+  #join-error {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--red);
+  }
+
+  #join-error:empty { display: none; }
+
+  #join .actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+  #join button {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: #161616;
+    border: 1px solid #333;
+    height: 40px;
+    padding: 0 0.9rem;
+    cursor: pointer;
+  }
+
+  #join button[type=submit] { background: var(--red); border-color: var(--red); }
+  #join button:disabled { opacity: 0.5; cursor: default; }
+  #join [hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -240,7 +357,7 @@
 <header class="bar">
   <a href="/">&larr; stoptherace.ai</a>
   <h1>STAIR <span class="red">Structure</span></h1>
-  <span class="hint">Drag boxes to rearrange. Changes stay in your browser.</span>
+  <span class="hint" id="hint">Drag boxes to rearrange. Changes stay in your browser.</span>
   <div class="tools">
     <button id="zoom-out" aria-label="Zoom out">&minus;</button>
     <button id="zoom-in" aria-label="Zoom in">+</button>
@@ -261,45 +378,70 @@
   </div>
 </div>
 
+<div id="join" hidden>
+  <form id="join-form">
+    <h2 id="join-title"></h2>
+    <ul id="join-list"></ul>
+    <input name="name" maxlength="40" placeholder="Your name" autocomplete="name" aria-label="Your name">
+    <p id="join-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="join-close">Close</button>
+      <button type="button" id="join-leave">Remove me</button>
+      <button type="submit" id="join-add">Add my name</button>
+    </div>
+  </form>
+</div>
+
 <script>
 (function () {
+  // Sign-ups: paste the deployed Apps Script web app URL (see structure/signups.gs).
+  // Left empty, the board has no + buttons and shows no sign-ups.
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzJNx9ydG6qq6yjJ0xRQpt7--75EmUQVVt4dUqBK8gnVI2SkcGwN_PiI6ry7ttC2Aom/exec';
+
+  // Boxes people can add their name to
+  const JOINABLE = ['team-press', 'team-social', 'team-logistics', 'team-website',
+    'team-design', 'team-education', 'filming', 'editing', 'posters'];
+
   // ---- DATA ----
   // [id, x, y, w, h, kind, text, extra classes]
   const SECTIONS = {
     org: { dy: 0, nodes: [
-      ['f-org', -1920, -1380, 2112, 1320, 'frame', 'STAIR Organization Structure'],
-      ['f-teams', -1856, -888, 1280, 765, 'group', '⠿'],
+      ['f-org', -1920, -1380, 2112, 1429, 'frame', 'STAIR Organization Structure'],
+      ['f-teams', -1856, -888, 1483, 765, 'group', '⠿'],
       ['founder', -1408, -1154, 320, 176, 'red', 'Founder (Michael)'],
       ['founder-note', -1064, -1154, 632, 176, 'gray', 'coordinate team leads\n\nresponsible for compliance, funding, external communication'],
       ['team-leads', -1400, -853, 312, 122, 'purple-solid', 'Team Leads'],
       ['lead-press', -1840, -683, 176, 96, 'purple-solid', 'Tanya'],
       ['team-press', -1840, -587, 176, 176, 'purple', 'Press'],
-      ['lead-social', -1637, -683, 232, 96, 'red', 'Michael'],
-      ['team-social', -1637, -587, 232, 176, 'purple', 'Social Media'],
-      ['lead-logistics', -1378, -683, 176, 96, 'red', 'Michael'],
-      ['team-logistics', -1378, -587, 176, 176, 'purple', 'Logistics'],
-      ['lead-strategy', -1175, -683, 176, 96, 'purple-solid', 'Clara'],
-      ['team-strategy', -1175, -587, 176, 176, 'purple', 'Strategy'],
-      ['lead-website', -972, -683, 176, 96, 'red', 'Ronak'],
-      ['team-website', -972, -587, 176, 176, 'purple', 'Website'],
-      ['lead-design', -769, -683, 176, 96, 'purple-solid', 'Nico'],
-      ['team-design', -769, -587, 176, 176, 'purple', 'Design'],
-      ['kai', -1713, -347, 176, 96, 'blue', 'Kai'],
-      ['filming', -1713, -251, 176, 96, 'purple', 'Filming'],
-      ['michael-editing', -1505, -347, 176, 96, 'red', 'Michael'],
-      ['editing', -1505, -251, 176, 96, 'purple', 'Editing'],
-      ['core', -544, -888, 704, 96, 'blue-solid', 'Core volunteers'],
-      ['v-edwin', -544, -779, 340, 96, 'blue', 'Edwin Kite'],
-      ['v-sophia', -180, -779, 340, 96, 'blue', 'Sophia Stanzo'],
-      ['v-thomas', -544, -670, 340, 96, 'blue', 'Thomas White'],
-      ['v-shri', -180, -670, 340, 96, 'blue', 'Shri Samson'],
-      ['v-niki', -544, -554, 340, 96, 'blue', 'Niki Dupuis'],
-      ['v-steven', -180, -552, 340, 96, 'blue', 'Steven Okada'],
-      ['campaign', -544, -433, 704, 96, 'gray', 'campaign: Occupy OpenAI / Hunger Strike'],
-      ['v-elliot', -544, -324, 340, 96, 'blue', 'Elliot Calender'],
-      ['v-dony', -180, -324, 340, 96, 'blue', 'Dony Christie'],
-      ['v-parker', -544, -215, 340, 96, 'blue', 'Parker'],
-      ['v-eli', -180, -215, 340, 96, 'blue', 'Eli'],
+      ['lead-social', -1596, -683, 232, 96, 'red', 'Michael'],
+      ['team-social', -1596, -587, 232, 176, 'purple', 'Social Media'],
+      ['lead-logistics', -1296, -683, 176, 96, 'red', 'Michael'],
+      ['team-logistics', -1296, -587, 176, 176, 'purple', 'Events'],
+      ['lead-website', -1052, -683, 176, 96, 'red', 'Ronak'],
+      ['team-website', -1052, -587, 176, 176, 'purple', 'Website'],
+      ['lead-design', -808, -683, 176, 96, 'purple-solid', 'Nico'],
+      ['team-design', -808, -587, 176, 176, 'purple', 'Design'],
+      ['lead-education', -564, -683, 176, 96, 'purple-solid', 'Noah M.'],
+      ['team-education', -564, -587, 176, 176, 'purple', 'Education'],
+      ['kai', -1672, -347, 176, 96, 'blue', 'Kai'],
+      ['filming', -1672, -251, 176, 96, 'purple', 'Filming'],
+      ['michael-editing', -1464, -347, 176, 96, 'red', 'Michael'],
+      ['editing', -1464, -251, 176, 96, 'purple', 'Editing'],
+      ['nico-posters', -808, -347, 176, 96, 'purple-solid', 'Nico'],
+      ['posters', -808, -251, 176, 96, 'purple', 'Put up posters'],
+      ['core', -341, -888, 501, 96, 'blue-solid', 'Core volunteers'],
+      ['v-edwin', -341, -779, 240, 96, 'blue', 'Edwin Kite'],
+      ['v-sophia', -80, -779, 240, 96, 'blue', 'Sophia Stanzo'],
+      ['v-thomas', -341, -670, 240, 96, 'blue', 'Thomas White'],
+      ['v-shri', -80, -670, 240, 96, 'blue', 'Shri Samson'],
+      ['v-niki', -341, -554, 240, 96, 'blue', 'Niki Dupuis'],
+      ['v-steven', -80, -554, 240, 96, 'blue', 'Steven Okada'],
+      ['campaign', -341, -433, 501, 96, 'gray', 'campaign: Occupy OpenAI / Hunger Strike'],
+      ['v-elliot', -341, -324, 240, 96, 'blue', 'Elliot Calender'],
+      ['v-dony', -80, -324, 240, 96, 'blue', 'Dony Christie'],
+      ['v-braden', -341, -215, 240, 96, 'blue', 'Michael Braden'],
+      ['v-eli', -80, -215, 240, 96, 'blue', 'Eli'],
+      ['v-mark', -341, -106, 240, 96, 'blue', 'Mark Olson'],
     ]},
     comms: { dy: 281, nodes: [
       ['f-comms', 256, -1661, 1424, 988, 'frame', 'STAIR Communications'],
@@ -311,7 +453,7 @@
       ['c-general-note', 772, -968, 384, 176, 'gray', 'Discussion Signal chat where everyone can talk'],
       ['c-team-note', 1222, -964, 384, 176, 'gray', 'Team Chats for people who have been vetted and are now part of a team'],
     ]},
-    roles: { dy: -176, nodes: [
+    roles: { dy: -67, nodes: [
       ['f-roles', -1920, 180, 2112, 1401, 'frame', 'STAIR Roles'],
       ['r-staff', -1888, 320, 384, 96, 'red', 'STAIR Staff'],
       ['r-staff-desc', -1888, 429, 384, 480, 'gray', 'paid\n\nfull-time (W2) or contractors\n\nreport to Michael'],
@@ -336,17 +478,18 @@
     ['team-leads', 'lead-press'],
     ['team-leads', 'lead-social'],
     ['team-leads', 'lead-logistics'],
-    ['team-leads', 'lead-strategy'],
     ['team-leads', 'lead-website'],
     ['team-leads', 'lead-design'],
+    ['team-leads', 'lead-education'],
     ['team-leads', 'core'],
     ['team-social', 'kai'],
     ['team-social', 'michael-editing'],
+    ['team-design', 'nico-posters'],
     ['c-general', 'c-team'],
     ['r-members-desc', 'principles'],
   ];
 
-  const STORE = 'stair-structure-v2';
+  const STORE = 'stair-structure-v3';
   const board = document.getElementById('board');
   const world = document.getElementById('world');
   const wires = document.getElementById('wires');
@@ -374,7 +517,7 @@
         el.textContent = text;
       }
       world.appendChild(el);
-      nodes[id] = { id, x, y: y + s.dy, x0: x, y0: y + s.dy, w, h, isFrame, el };
+      nodes[id] = { id, x, y: y + s.dy, x0: x, y0: y + s.dy, w, h, isFrame, el, text };
       order.push(id);
     }
   }
@@ -518,6 +661,7 @@
 
   board.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.join')) return;
     const p = local(e);
     pointers.set(e.pointerId, p);
     board.setPointerCapture(e.pointerId);
@@ -630,6 +774,129 @@
     drawWires();
     fit(order);
   };
+
+  // ---- SIGN-UPS ----
+  const MINE = 'stair-structure-signups';
+  const signups = {}; // box id -> names
+  let mine = {};      // box id -> { id, name } for names added from this browser
+  try { mine = JSON.parse(localStorage.getItem(MINE) || '{}') || {}; } catch (e) {}
+
+  const dialog = document.getElementById('join');
+  const form = document.getElementById('join-form');
+  const nameInput = form.elements.name;
+  const errorEl = document.getElementById('join-error');
+  const addBtn = document.getElementById('join-add');
+  const leaveBtn = document.getElementById('join-leave');
+  let openTeam = null;
+
+  function renderTeam(id) {
+    const n = nodes[id], names = signups[id] || [];
+    const max = n.h >= 176 ? 3 : 0; // short boxes only have room for a count
+    n.members.textContent = '';
+    for (const name of names.slice(0, max)) {
+      const d = document.createElement('div');
+      d.textContent = name;
+      n.members.appendChild(d);
+    }
+    if (names.length > max) {
+      const d = document.createElement('div');
+      d.className = 'more';
+      d.textContent = max ? '+' + (names.length - max) + ' more' : names.length + ' joined';
+      n.members.appendChild(d);
+    }
+  }
+
+  function renderDialog() {
+    if (!openTeam) return;
+    const list = document.getElementById('join-list');
+    list.textContent = '';
+    for (const name of signups[openTeam] || []) {
+      const li = document.createElement('li');
+      li.textContent = name;
+      list.appendChild(li);
+    }
+    const joined = !!mine[openTeam];
+    nameInput.hidden = joined;
+    addBtn.hidden = joined;
+    leaveBtn.hidden = !joined;
+  }
+
+  function setSignups(rows) {
+    for (const id of JOINABLE) signups[id] = [];
+    for (const r of rows || []) if (signups[r.team]) signups[r.team].push(String(r.name));
+    JOINABLE.forEach(renderTeam);
+    renderDialog();
+  }
+
+  async function call(params) {
+    const res = await fetch(BACKEND_URL, params ? { method: 'POST', body: new URLSearchParams(params) } : undefined);
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+    setSignups(out.signups);
+  }
+
+  async function submit(params, after) {
+    addBtn.disabled = leaveBtn.disabled = true;
+    errorEl.textContent = '';
+    try {
+      await call(params);
+      after();
+      try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch (e) {}
+      renderDialog();
+    } catch (err) {
+      errorEl.textContent = err instanceof TypeError ? 'Could not reach the server. Please try again.' : err.message;
+    }
+    addBtn.disabled = leaveBtn.disabled = false;
+  }
+
+  function openDialog(id) {
+    openTeam = id;
+    document.getElementById('join-title').textContent = nodes[id].text;
+    errorEl.textContent = '';
+    nameInput.value = '';
+    renderDialog();
+    dialog.hidden = false;
+    if (!nameInput.hidden) nameInput.focus();
+  }
+
+  function closeDialog() {
+    dialog.hidden = true;
+    openTeam = null;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const team = openTeam, name = nameInput.value.replace(/\s+/g, ' ').trim();
+    if (!name) return nameInput.focus();
+    const id = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    submit({ action: 'join', team, name, id }, () => { mine[team] = { id, name }; });
+  });
+
+  leaveBtn.onclick = () => {
+    const team = openTeam;
+    submit({ action: 'leave', id: mine[team].id }, () => { delete mine[team]; });
+  };
+
+  document.getElementById('join-close').onclick = closeDialog;
+  dialog.addEventListener('pointerdown', e => { if (e.target === dialog) closeDialog(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openTeam) closeDialog(); });
+
+  if (BACKEND_URL) {
+    for (const id of JOINABLE) {
+      const n = nodes[id];
+      n.el.classList.add('joinable');
+      n.members = document.createElement('div');
+      n.members.className = 'members';
+      const btn = document.createElement('button');
+      btn.className = 'join';
+      btn.textContent = '+';
+      btn.setAttribute('aria-label', 'Add your name to ' + n.text);
+      btn.onclick = () => openDialog(id);
+      n.el.append(n.members, btn);
+    }
+    document.getElementById('hint').textContent = 'Drag boxes to rearrange. Press + on a team to add your name.';
+    call().catch(() => {});
+  }
 
   // ---- INIT ----
   order.forEach(id => place(nodes[id]));
