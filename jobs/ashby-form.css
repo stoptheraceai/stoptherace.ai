@@ -54,6 +54,14 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  background-color: #d62828;
+  border-color: #d62828;
+  color: #f0ece4;
+}
+
+.ashby-application-form-submit-button:hover {
+  background-color: #a31f1f;
+  border-color: #a31f1f;
 }
 
 .ashby-application-form-success-container,
