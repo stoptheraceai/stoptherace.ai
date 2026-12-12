@@ -1,0 +1,63 @@
+/* Loaded into Ashby's embedded application form (customCssUrl on the job pages).
+   The URL must stay on the allow list in Ashby: Admin → Theme (Job Board) → Allowed Custom CSS URLs.
+   Ashby only honours its own variables and .ashby-* classes. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Outfit:wght@600;700;800&display=swap");
+
+:root {
+  --fontFamily: "Libre Baskerville", Georgia, serif;
+  --borderRadiusContainer: 0;
+  --borderRadiusControl: 0;
+  --borderRadiusButton: 0;
+  --borderWidthBold: 1px;
+  --colorAppBackground: #f0ece4;
+  --colorPrimary900: #d62828;
+  --colorPrimary600: #a31f1f;
+  --colorNegative600: #a31f1f;
+}
+
+.ashby-application-form-container {
+  background-color: #f0ece4;
+  box-shadow: none;
+  color: #0a0a0a;
+}
+
+.ashby-application-form-section-header-title {
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+}
+
+.ashby-application-form-section-header-description,
+.ashby-application-form-question-description {
+  color: #555;
+  line-height: 1.6;
+}
+
+.ashby-application-form-question-title {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+
+.ashby-application-form-question-title::after {
+  color: #d62828;
+}
+
+.ashby-application-form-submit-button {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ashby-application-form-success-container,
+.ashby-application-form-failure-container {
+  background-color: #f0ece4;
+  color: #0a0a0a;
+}

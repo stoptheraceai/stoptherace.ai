@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generalist / Unusual Talent — Stop The AI Race</title>
-<meta name="description" content="Generalist / Unusual Talent at Stop The AI Race. San Francisco or remote, full-time or contract, $100,000+/year.">
+<meta name="description" content="Generalist / Unusual Talent at Stop The AI Race, for people who are exceptional at something. San Francisco, hybrid or remote. Full-time or contract.">
 <link rel="canonical" href="https://stoptherace.ai/jobs/generalist">
 <meta property="og:title" content="Generalist / Unusual Talent — Stop The AI Race">
-<meta property="og:description" content="Generalist / Unusual Talent at Stop The AI Race. San Francisco or remote, full-time or contract, $100,000+/year.">
+<meta property="og:description" content="Generalist / Unusual Talent at Stop The AI Race, for people who are exceptional at something. San Francisco, hybrid or remote. Full-time or contract.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stoptherace.ai/jobs/generalist">
 <meta property="og:image" content="https://stoptherace.ai/media-kit-july/rachel_bujalski_3_web.jpg">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Generalist / Unusual Talent",
-  "description": "<p>An open role for people who don&#39;t fit our other job descriptions but could change what a small movement can do: strong generalists, and people unusually good at something we haven&#39;t thought to hire for. Reports directly to the founder.</p><p>Full-time W-2 for exceptional candidates, $100,000+/year with significant adjustments for experience and fit; contract, part-time and project-based arrangements also possible. Based in San Francisco; remote possible. Rolling applications. US work authorization required for W-2; no visa sponsorship.</p>",
+  "description": "<p>An open role for people who don&#39;t fit our other job descriptions but could change what a small movement can do: strong generalists, and people unusually good at something we haven&#39;t thought to hire for. Reports directly to the founder.</p><p>No set salary: we&#39;ll shape the role, scope and pay around the person. Full-time W-2, contract, part-time and project-based arrangements are all possible. San Francisco preferred; hybrid from the Bay Area or remote possible. Rolling applications. US work authorization required for W-2; no visa sponsorship.</p>",
   "datePosted": "2026-12-04",
   "employmentType": ["FULL_TIME", "CONTRACTOR", "PART_TIME"],
   "hiringOrganization": {
@@ -50,12 +50,7 @@
   },
   "jobLocationType": "TELECOMMUTE",
   "applicantLocationRequirements": { "@type": "Country", "name": "US" },
-  "baseSalary": {
-    "@type": "MonetaryAmount",
-    "currency": "USD",
-    "value": { "@type": "QuantitativeValue", "minValue": 100000, "unitText": "YEAR" }
-  },
-  "directApply": false
+  "directApply": true
 }
 </script>
 <style>
@@ -95,6 +90,18 @@
   .content li { position: relative; padding-left: 1.2rem; }
   .content li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 7px; height: 1px; background: var(--red); }
 
+  .content strong { color: var(--white); }
+  .content ol { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.5rem; }
+  .content ol li { padding-left: 2.2rem; counter-increment: step; }
+  .content ol li::before { content: counter(step, decimal-leading-zero); top: 0.3rem; width: auto; height: auto; background: none;
+    color: var(--red); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; }
+
+  .apply { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(214,40,40,0.3); scroll-margin-top: 1rem; }
+  .apply h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.25rem; }
+  #ashby_embed:empty { background: var(--white); min-height: 24rem; }
+  #ashby_embed iframe { display: block; width: 100%; border: 0; }
+  .apply-fallback { color: var(--gray); margin-top: 1rem; font-size: 0.65rem; }
+
   .end { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(214,40,40,0.3); }
   .end h2 { color: var(--gray); margin: 3rem 0 1rem; font-weight: 400; }
   .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
@@ -133,14 +140,15 @@
     <a class="crumb mono" href="/jobs">&larr; All jobs</a>
     <span class="kicker mono">Stop The AI Race · Now hiring</span>
     <h1 style="view-transition-name: title-generalist;">Generalist / Unusual Talent</h1>
-    <div class="chips mono"><span>$100k+/year</span><span>SF or remote</span><span>Full-time or contract</span><span>Rolling</span></div>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">Apply &rarr;</a>
+    <div class="chips mono"><span>Exceptional talent</span><span>SF, hybrid or remote</span><span>Full-time or contract</span><span>Rolling</span></div>
+    <a class="btn" href="#apply">Apply &rarr;</a>
 
     <div class="content">
       <h3>About us</h3>
       <p>Stop The AI Race is a movement aiming to stop the development of increasingly powerful AI models. To achieve our mission, we organize public demonstrations outside companies in order to place strategic pressure on key actors, such as government and lab leaders. We&rsquo;re a small team working with a growing volunteer base and a coalition of AI safety, labor and civic organizations, we&rsquo;re based in the Bay Area, and we organized the largest AI protest in the US.</p>
 
       <h3>The role</h3>
+      <p><strong>This isn&rsquo;t a general application.</strong> It&rsquo;s for people who are unusually, demonstrably exceptional at something, with work they can point to. If that&rsquo;s not you yet, please apply to one of <a href="/jobs">our specific roles</a> instead.</p>
       <p>Our other open roles cover the work we know we need done. This one is for people who don&rsquo;t fit neatly into any of them but could change what a small movement can do. You might be a strong generalist who can take on whatever matters most this month, or someone unusually good at one thing we haven&rsquo;t thought to hire for. We&rsquo;ll shape the role, and the arrangement, around you: full-time W-2 for the right person, or contract, part-time or project-based work. You&rsquo;ll report directly to the founder.</p>
 
       <h3>What you might work on</h3>
@@ -171,19 +179,46 @@
       </ul>
 
       <h3>Logistics</h3>
-      <p>Full-time W-2 for exceptional candidates, $100,000+/year with significant adjustments for experience and fit. Contract, part-time and project-based arrangements are also possible. Based in San Francisco; remote is possible. Applications are reviewed on a rolling basis. W-2 applicants must be authorized to work in the US; we can&rsquo;t sponsor visas.</p>
+      <p>No set salary: we&rsquo;ll shape the role, the scope and the pay around the person. Full-time W-2, contract, part-time and project-based arrangements are all possible. We&rsquo;d prefer in person in San Francisco, and we&rsquo;re open to hybrid from the Bay Area or remote. Applications are reviewed on a rolling basis. W-2 applicants must be authorized to work in the US; we can&rsquo;t sponsor visas.</p>
+
+      <h3>Our process</h3>
+      <ol>
+        <li>A 15-minute call</li>
+        <li>A short take-home exercise, about an hour</li>
+        <li>A call to talk through your take-home</li>
+        <li>A paid one-week work trial, in person if possible</li>
+        <li>Reference and background checks</li>
+      </ol>
 
       <h3>How to apply</h3>
-      <p>Get in touch directly: apply through <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">our application form</a>, or email <a href="mailto:hiring@stoptherace.ai?subject=Generalist">hiring@stoptherace.ai</a> with &ldquo;Generalist&rdquo; in the subject line. Tell us what you&rsquo;re exceptional at, link to something you&rsquo;ve done, and say what you&rsquo;d want to work on with us.</p>
+      <p>Apply with the form below, or email <a href="mailto:hiring@stoptherace.ai?subject=Generalist">hiring@stoptherace.ai</a> with &ldquo;Generalist&rdquo; in the subject line. Tell us what you&rsquo;re exceptional at, link to something you&rsquo;ve done, and say what you&rsquo;d want to work on with us.</p>
+
+      <h3>Contract work</h3>
+      <p>We also hire contractors for protest organizing, event support, photography, video and design. If you&rsquo;re interested in project-based work, apply with the form below and choose &ldquo;Contract / project-based&rdquo; as your arrangement.</p>
     </div>
 
+    <section class="apply" id="apply">
+      <h2>Apply</h2>
+      <div id="ashby_embed"></div>
+      <p class="apply-fallback mono">Form not loading? <a href="https://jobs.ashbyhq.com/stoptherace/3c9535cf-fa89-4e9a-bdc4-1881b3da4f23/application">Apply on Ashby</a></p>
+    </section>
+
     <div class="end">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf_YByJoNpTFkH0xGzL4SGi_NCayEf1Yf0guhqsGfP7352EKg/viewform?usp=pp_url&amp;entry.565879037=Generalist+%2F+Unusual+Talent">Apply for this role &rarr;</a>
       <h2 class="mono">Other open roles</h2>
-      <div class="others"><a href="/jobs/organizing-operations-lead"><b>Organizing &amp; Operations Lead</b><span class="mono">San Francisco · $100k+</span></a><a href="/jobs/media-lead"><b>Media Lead</b><span class="mono">San Francisco or remote · $100k+</span></a><a href="/jobs/chief-of-staff"><b>Chief of Staff</b><span class="mono">San Francisco or remote · $100k+</span></a></div>
+      <div class="others"><a href="/jobs/organizing-operations-lead"><b>Organizing &amp; Operations Lead</b><span class="mono">San Francisco, hybrid · $100k&ndash;$180k</span></a><a href="/jobs/media-lead"><b>Media Lead</b><span class="mono">SF, hybrid or remote · $100k&ndash;$180k</span></a><a href="/jobs/chief-of-staff"><b>Chief of Staff</b><span class="mono">SF, hybrid or remote · $100k&ndash;$180k</span></a></div>
     </div>
   </div>
 </div>
 
+<script>
+  window.__Ashby = { settings: {
+    ashbyBaseJobBoardUrl: "https://jobs.ashbyhq.com/stoptherace",
+    displayMode: "application-form-only",
+    jobPostingId: "3c9535cf-fa89-4e9a-bdc4-1881b3da4f23",
+    customCssUrl: "https://stoptherace.ai/jobs/ashby-form.css",
+    autoScroll: false
+  } };
+</script>
+<script id="ashby-script" src="https://jobs.ashbyhq.com/stoptherace/embed?version=2" async></script>
 </body>
 </html>
