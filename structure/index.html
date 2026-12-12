@@ -161,13 +161,6 @@
     white-space: pre-line;
     border: 3px solid;
     border-radius: 6px;
-    cursor: grab;
-    transition: box-shadow 0.15s;
-  }
-
-  .node.dragging {
-    cursor: grabbing;
-    box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.9);
   }
 
   .node.left {
@@ -195,7 +188,7 @@
   .k-white        { background: var(--white); border-color: #fff; color: var(--black); }
   .k-orange       { background: #f59331; border-color: #ffb866; color: var(--black); font-weight: 600; }
 
-  /* Frames are the big background panels; they move by their handle and carry what sits on them */
+  /* Frames are the big background panels */
   .frame {
     position: absolute;
     z-index: 1;
@@ -210,7 +203,7 @@
     border-color: rgba(139, 92, 246, 0.55);
   }
 
-  .frame .handle {
+  .frame .label {
     position: absolute;
     top: 0; left: 0; right: 0;
     padding: 36px 24px 20px;
@@ -220,19 +213,7 @@
     line-height: 1;
     text-transform: uppercase;
     letter-spacing: -0.02em;
-    cursor: grab;
   }
-
-  .frame.group .handle {
-    right: auto;
-    padding: 8px 14px;
-    font-size: 26px;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: rgba(190, 165, 255, 0.8);
-  }
-
-  .frame.dragging .handle { cursor: grabbing; }
 
   /* ---- SIGN-UPS ---- */
   .node.joinable { flex-direction: column; }
@@ -309,6 +290,8 @@
 
   #join ul:empty { display: none; }
 
+  #join li.pending { color: var(--gray); }
+
   #join input {
     width: 100%;
     height: 44px;
@@ -357,12 +340,11 @@
 <header class="bar">
   <a href="/">&larr; stoptherace.ai</a>
   <h1>STAIR <span class="red">Structure</span></h1>
-  <span class="hint" id="hint">Drag boxes to rearrange. Changes stay in your browser.</span>
+  <span class="hint" id="hint"></span>
   <div class="tools">
     <button id="zoom-out" aria-label="Zoom out">&minus;</button>
     <button id="zoom-in" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
-    <button id="reset">Reset</button>
   </div>
 </header>
 
@@ -407,7 +389,7 @@
   const SECTIONS = {
     org: { dy: 0, nodes: [
       ['f-org', -1920, -1380, 2112, 1429, 'frame', 'STAIR Organization Structure'],
-      ['f-teams', -1856, -888, 1483, 765, 'group', '⠿'],
+      ['f-teams', -1856, -888, 1483, 765, 'group', ''],
       ['founder', -1408, -1154, 320, 176, 'red', 'Founder (Michael)'],
       ['founder-note', -1064, -1154, 632, 176, 'gray', 'coordinate team leads\n\nresponsible for compliance, funding, external communication'],
       ['team-leads', -1400, -853, 312, 122, 'purple-solid', 'Team Leads'],
@@ -489,7 +471,6 @@
     ['r-members-desc', 'principles'],
   ];
 
-  const STORE = 'stair-structure-v3';
   const board = document.getElementById('board');
   const world = document.getElementById('world');
   const wires = document.getElementById('wires');
@@ -499,25 +480,24 @@
   const order = [];
   for (const s of Object.values(SECTIONS)) {
     for (const [id, x, y, w, h, kind, text, extra] of s.nodes) {
-      const isFrame = kind === 'frame' || kind === 'group';
       const el = document.createElement('div');
       el.dataset.id = id;
       el.style.width = w + 'px';
       el.style.height = h + 'px';
-      if (isFrame) {
+      if (kind === 'frame' || kind === 'group') {
         el.className = 'frame' + (kind === 'group' ? ' group' : '');
-        const handle = document.createElement('div');
-        handle.className = 'handle';
-        handle.dataset.handle = '';
-        handle.textContent = text;
-        el.appendChild(handle);
+        if (text) {
+          const label = document.createElement('div');
+          label.className = 'label';
+          label.textContent = text;
+          el.appendChild(label);
+        }
       } else {
         el.className = 'node k-' + kind + (extra ? ' ' + extra : '');
-        el.dataset.handle = '';
         el.textContent = text;
       }
       world.appendChild(el);
-      nodes[id] = { id, x, y: y + s.dy, x0: x, y0: y + s.dy, w, h, isFrame, el, text };
+      nodes[id] = { id, x, y: y + s.dy, w, h, el, text };
       order.push(id);
     }
   }
@@ -529,22 +509,6 @@
     wires.appendChild(p);
     return p;
   });
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
-    for (const id in saved) {
-      if (nodes[id] && Array.isArray(saved[id])) { nodes[id].x = +saved[id][0] || 0; nodes[id].y = +saved[id][1] || 0; }
-    }
-  } catch (e) {}
-
-  function save() {
-    const out = {};
-    for (const id of order) {
-      const n = nodes[id];
-      if (n.x !== n.x0 || n.y !== n.y0) out[id] = [Math.round(n.x), Math.round(n.y)];
-    }
-    try { localStorage.setItem(STORE, JSON.stringify(out)); } catch (e) {}
-  }
 
   function place(n) {
     n.el.style.left = n.x + 'px';
@@ -631,24 +595,14 @@
 
   // ---- POINTERS ----
   const pointers = new Map();
-  let mode = null; // {type:'pan'|'drag'|'pinch', ...}
-  let zTop = 10;
+  let mode = null; // {type:'pan'|'pinch', ...}
 
   const local = e => {
     const r = board.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
 
-  function endDrag() {
-    if (mode && mode.type === 'drag') {
-      mode.node.el.classList.remove('dragging');
-      save();
-    }
-    board.classList.remove('panning');
-  }
-
   function startPinch() {
-    endDrag();
     const [a, b] = [...pointers.values()];
     mode = {
       type: 'pinch',
@@ -668,28 +622,8 @@
     if (pointers.size === 2) return startPinch();
     if (pointers.size > 2) return;
 
-    const handle = e.target.closest('[data-handle]');
-    if (handle) {
-      const node = nodes[handle.closest('[data-id]').dataset.id];
-      let group = [node];
-      if (node.isFrame) {
-        // A frame carries everything sitting fully on it
-        const f = box(node);
-        for (const id of order) {
-          const n = nodes[id];
-          if (n === node) continue;
-          const c = box(n);
-          if (c.l >= f.l && c.r <= f.r && c.t >= f.t && c.b <= f.b) group.push(n);
-        }
-      } else {
-        node.el.style.zIndex = ++zTop;
-      }
-      node.el.classList.add('dragging');
-      mode = { type: 'drag', node, group: group.map(n => ({ n, x: n.x, y: n.y })), px: p.x, py: p.y };
-    } else {
-      mode = { type: 'pan', px: p.x, py: p.y, vx: view.x, vy: view.y };
-      board.classList.add('panning');
-    }
+    mode = { type: 'pan', px: p.x, py: p.y, vx: view.x, vy: view.y };
+    board.classList.add('panning');
   });
 
   board.addEventListener('pointermove', e => {
@@ -708,14 +642,6 @@
       view.x = mode.vx + p.x - mode.px;
       view.y = mode.vy + p.y - mode.py;
       applyView();
-    } else if (mode.type === 'drag') {
-      const dx = (p.x - mode.px) / view.s, dy = (p.y - mode.py) / view.s;
-      for (const g of mode.group) {
-        g.n.x = g.x + dx;
-        g.n.y = g.y + dy;
-        place(g.n);
-      }
-      drawWires();
     }
   });
 
@@ -728,7 +654,7 @@
       return;
     }
     if (pointers.size === 0) {
-      endDrag();
+      board.classList.remove('panning');
       mode = null;
     }
   }
@@ -763,22 +689,12 @@
   document.getElementById('zoom-in').onclick = () => zoomAt(...centre(), 1.3);
   document.getElementById('zoom-out').onclick = () => zoomAt(...centre(), 1 / 1.3);
   document.getElementById('fit').onclick = () => fit(order);
-  document.getElementById('reset').onclick = () => {
-    for (const id of order) {
-      const n = nodes[id];
-      n.x = n.x0; n.y = n.y0;
-      if (!n.isFrame) n.el.style.zIndex = '';
-      place(n);
-    }
-    try { localStorage.removeItem(STORE); } catch (e) {}
-    drawWires();
-    fit(order);
-  };
 
   // ---- SIGN-UPS ----
   const MINE = 'stair-structure-signups';
-  const signups = {}; // box id -> names
+  const signups = {}; // box id -> confirmed names
   let mine = {};      // box id -> { id, name } for names added from this browser
+  let status = null;  // sign-up id -> confirmed?, for this browser's names
   try { mine = JSON.parse(localStorage.getItem(MINE) || '{}') || {}; } catch (e) {}
 
   const dialog = document.getElementById('join');
@@ -815,7 +731,14 @@
       li.textContent = name;
       list.appendChild(li);
     }
-    const joined = !!mine[openTeam];
+    const me = mine[openTeam], joined = !!me;
+    // A new name only shows to everyone once an admin has confirmed it
+    if (me && status && status[me.id] === false) {
+      const li = document.createElement('li');
+      li.className = 'pending';
+      li.textContent = me.name + ' (awaiting admin confirmation)';
+      list.appendChild(li);
+    }
     nameInput.hidden = joined;
     addBtn.hidden = joined;
     leaveBtn.hidden = !joined;
@@ -828,10 +751,21 @@
     renderDialog();
   }
 
+  const saveMine = () => { try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch (e) {} };
+
   async function call(params) {
-    const res = await fetch(BACKEND_URL, params ? { method: 'POST', body: new URLSearchParams(params) } : undefined);
+    const ids = Object.values(mine).map(m => m.id).join(',');
+    const res = await (params
+      ? fetch(BACKEND_URL, { method: 'POST', body: new URLSearchParams({ ...params, mine: ids }) })
+      : fetch(BACKEND_URL + '?mine=' + encodeURIComponent(ids)));
     const out = await res.json();
     if (!out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+    if (out.mine) {
+      status = out.mine;
+      // Names an admin declined are gone from the sheet: forget them here too
+      for (const team in mine) if (!(mine[team].id in status)) delete mine[team];
+      saveMine();
+    }
     setSignups(out.signups);
   }
 
@@ -841,7 +775,7 @@
     try {
       await call(params);
       after();
-      try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch (e) {}
+      saveMine();
       renderDialog();
     } catch (err) {
       errorEl.textContent = err instanceof TypeError ? 'Could not reach the server. Please try again.' : err.message;
@@ -894,7 +828,7 @@
       btn.onclick = () => openDialog(id);
       n.el.append(n.members, btn);
     }
-    document.getElementById('hint').textContent = 'Drag boxes to rearrange. Press + on a team to add your name.';
+    document.getElementById('hint').textContent = 'Press + on a team to add your name.';
     call().catch(() => {});
   }
 
