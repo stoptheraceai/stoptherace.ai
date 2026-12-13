@@ -1,6 +1,8 @@
 /* Loaded into Ashby's embedded application form (customCssUrl on the job pages).
    The URL must stay on the allow list in Ashby: Admin → Theme (Job Board) → Allowed Custom CSS URLs.
-   Ashby only honours its own variables and .ashby-* classes. */
+   Ashby colours everything from a neutral scale (000 = surfaces … 900 = strongest text), so
+   inverting it gives a dark form that sits on the page's black. Ashby writes its Brand Color
+   inline on the root element, hence !important on the primary colours. */
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Outfit:wght@600;700;800&display=swap");
 
@@ -10,16 +12,41 @@
   --borderRadiusControl: 0;
   --borderRadiusButton: 0;
   --borderWidthBold: 1px;
-  --colorAppBackground: #f0ece4;
-  --colorPrimary900: #d62828;
-  --colorPrimary600: #a31f1f;
-  --colorNegative600: #a31f1f;
+
+  --colorAppBackground: #0a0a0a;
+  --colorNeutral000: #0a0a0a;
+  --colorNeutral000A: #0a0a0a00;
+  --colorNeutral100: #141414;
+  --colorNeutral100A: #f0ece40a;
+  --colorNeutral100Transparent: #14141400;
+  --colorNeutral200: #1f1f1f;
+  --colorNeutral200A: #f0ece41a;
+  --colorNeutral300: #3a3a3a;
+  --colorNeutral300A: #f0ece429;
+  --colorNeutral400: #555;
+  --colorNeutral400A: #f0ece43d;
+  --colorNeutral500: #777;
+  --colorNeutral500A: #f0ece457;
+  --colorNeutral600: #888;
+  --colorNeutral600A: #f0ece482;
+  --colorNeutral600Transparent: #88888840;
+  --colorNeutral700: #b8b3aa;
+  --colorNeutral700A: #f0ece4ab;
+  --colorNeutral800: #f0ece4;
+  --colorNeutral800A: #f0ece4c7;
+  --colorNeutral900: #f0ece4;
+  --colorNeutralShadow: #00000080;
+
+  --colorPrimary600: #d62828 !important;
+  --colorPrimary900: #ff3333 !important;
+  --colorNegative600: #ff3333;
 }
 
 .ashby-application-form-container {
-  background-color: #f0ece4;
+  background-color: #0a0a0a;
   box-shadow: none;
-  color: #0a0a0a;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .ashby-application-form-section-header-title {
@@ -27,26 +54,25 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  color: #0a0a0a;
 }
 
 .ashby-application-form-section-header-description,
 .ashby-application-form-question-description {
-  color: #555;
+  color: #888;
   line-height: 1.6;
 }
 
 .ashby-application-form-question-title {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #0a0a0a;
+  color: #f0ece4;
 }
 
 .ashby-application-form-question-title::after {
-  color: #d62828;
+  color: #ff3333;
 }
 
 .ashby-application-form-submit-button {
@@ -55,17 +81,18 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background-color: #d62828;
-  border-color: #d62828;
   color: #f0ece4;
 }
 
 .ashby-application-form-submit-button:hover {
   background-color: #a31f1f;
-  border-color: #a31f1f;
+}
+
+.ashby-application-form-submit-button svg {
+  fill: #f0ece4;
 }
 
 .ashby-application-form-success-container,
 .ashby-application-form-failure-container {
-  background-color: #f0ece4;
-  color: #0a0a0a;
+  background-color: #0a0a0a;
 }

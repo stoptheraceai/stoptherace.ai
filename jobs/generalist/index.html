@@ -98,7 +98,7 @@
 
   .apply { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(214,40,40,0.3); scroll-margin-top: 1rem; }
   .apply h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.25rem; }
-  #ashby_embed:empty { background: var(--white); min-height: 24rem; }
+  #ashby_embed:empty { min-height: 24rem; }
   #ashby_embed iframe { display: block; width: 100%; border: 0; }
   .apply-fallback { color: var(--gray); margin-top: 1rem; font-size: 0.65rem; }
 
@@ -123,12 +123,15 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
     .split { grid-template-columns: 1fr; }
     .pic { position: relative; height: 55vh; }
     .pic::after { background: linear-gradient(to top, var(--black), rgba(10,10,10,0) 50%); }
-    .col { padding: 1rem 1rem 4rem; max-width: none; }
+    .col { padding: 1.5rem 2rem 4rem; max-width: 760px; margin: 0 auto; width: 100%; }
     .kicker { margin-top: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .col { padding: 1rem 1rem 4rem; }
   }
 </style>
 </head>
