@@ -101,6 +101,9 @@
   #ashby_embed:empty { min-height: 24rem; }
   #ashby_embed iframe { display: block; width: 100%; border: 0; }
   .apply-fallback { color: var(--gray); margin-top: 1rem; font-size: 0.65rem; }
+  .apply-done { border-left: 3px solid var(--red); background: rgba(214,40,40,0.12); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; scroll-margin-top: 1rem; }
+  .apply-done b { display: block; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .apply-done p { color: rgba(240,236,228,0.82); line-height: 1.7; }
 
   .end { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(214,40,40,0.3); }
   .end h2 { color: var(--gray); margin: 3rem 0 1rem; font-weight: 400; }
@@ -202,6 +205,10 @@
 
     <section class="apply" id="apply">
       <h2>Apply</h2>
+      <div class="apply-done" id="apply-done" role="status" hidden>
+        <b>Application sent &check;</b>
+        <p>Thanks for applying. You&rsquo;ll get a confirmation email shortly. We read every application and will be in touch if there&rsquo;s a fit. Questions? Email <a href="mailto:hiring@stoptherace.ai">hiring@stoptherace.ai</a>.</p>
+      </div>
       <div id="ashby_embed"></div>
       <p class="apply-fallback mono">Form not loading? <a href="https://jobs.ashbyhq.com/stoptherace/3c9535cf-fa89-4e9a-bdc4-1881b3da4f23/application">Apply on Ashby</a></p>
     </section>
@@ -218,9 +225,15 @@
     ashbyBaseJobBoardUrl: "https://jobs.ashbyhq.com/stoptherace",
     displayMode: "application-form-only",
     jobPostingId: "3c9535cf-fa89-4e9a-bdc4-1881b3da4f23",
-    customCssUrl: "https://stoptherace.ai/jobs/ashby-form.css",
-    autoScroll: false
+    customCssUrl: "https://stoptherace.ai/jobs/ashby-form.css"
   } };
+  // Ashby posts "application_submitted" from the iframe; show our own confirmation above the form.
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://jobs.ashbyhq.com' || e.data !== 'application_submitted') return;
+    const done = document.getElementById('apply-done');
+    done.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => done.scrollIntoView({ block: 'start' })));
+  });
 </script>
 <script id="ashby-script" src="https://jobs.ashbyhq.com/stoptherace/embed?version=2" async></script>
 </body>

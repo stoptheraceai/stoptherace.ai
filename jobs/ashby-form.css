@@ -40,6 +40,11 @@
   --colorPrimary600: #d62828 !important;
   --colorPrimary900: #ff3333 !important;
   --colorNegative600: #ff3333;
+
+  /* The "Success" box after submitting: dark panel, red border, cream heading instead of Ashby's greens. */
+  --colorPositive200: #141414;
+  --colorPositive600: #d62828;
+  --colorPositive800: #f0ece4;
 }
 
 .ashby-application-form-container {
@@ -103,4 +108,10 @@
 .ashby-application-form-success-container,
 .ashby-application-form-failure-container {
   background-color: #0a0a0a;
+}
+
+.ashby-application-form-success-container {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 1rem;
 }
