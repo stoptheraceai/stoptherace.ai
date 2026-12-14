@@ -81,49 +81,42 @@
 
   .back-link:hover { color: var(--red); }
 
-  main { max-width: 680px; margin: 0 auto; padding: 1rem 2rem 6rem; }
 
-  .group { margin-top: 2.75rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 1rem 2rem 6rem; }
+
+  .group { margin-top: 2.5rem; }
+  .group:first-child { margin-top: 1rem; }
 
   .group h2 {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--red);
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(214, 40, 40, 0.35);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
   }
 
   .group ul { list-style: none; }
 
+  .group li {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .t { color: var(--white); }
+
   .group a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1.5rem;
-    padding: 0.85rem 0.5rem;
-    border-bottom: 1px solid rgba(240, 236, 228, 0.08);
-    color: var(--white);
-    text-decoration: none;
-    transition: background 0.2s, padding 0.2s;
-  }
-
-  .group a:hover { background: rgba(214, 40, 40, 0.08); padding-left: 0.9rem; }
-
-  .t { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
-
-  .u {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--gray);
-    text-align: right;
+    color: #ff5c5c;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 92, 92, 0.35);
+    text-underline-offset: 3px;
     overflow-wrap: anywhere;
-    transition: color 0.2s;
+    transition: text-decoration-color 0.2s, color 0.2s;
   }
 
-  .group a:hover .u { color: var(--red); }
+  .group a:hover { color: #ff8080; text-decoration-color: currentColor; }
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -135,8 +128,7 @@
 
   @media (max-width: 600px) {
     main { padding: 1rem 1.25rem 5rem; }
-    .group a { flex-direction: column; gap: 0.2rem; }
-    .u { text-align: left; }
+    .group li { font-size: 1rem; line-height: 1.6; margin-bottom: 0.35rem; }
   }
 </style>
 </head>
@@ -149,82 +141,82 @@
 
 <main>
   <section class="group reveal">
-    <h2>Website</h2>
-    <ul>
-      <li><a href="/"><span class="t">Stop The AI Race</span><span class="u">stoptherace.ai</span></a></li>
-      <li><a href="/join"><span class="t">Join the Movement</span><span class="u">stoptherace.ai/join</span></a></li>
-      <li><a href="/takeaction"><span class="t">Take Action</span><span class="u">stoptherace.ai/takeaction</span></a></li>
-      <li><a href="/grow"><span class="t">Grow the Movement</span><span class="u">stoptherace.ai/grow</span></a></li>
-      <li><a href="/calendar"><span class="t">Calendar</span><span class="u">stoptherace.ai/calendar</span></a></li>
-      <li><a href="/masscall"><span class="t">Weekly call</span><span class="u">stoptherace.ai/masscall</span></a></li>
-      <li><a href="/volunteer"><span class="t">Volunteer form</span><span class="u">stoptherace.ai/volunteer</span></a></li>
-      <li><a href="/jobs"><span class="t">Jobs</span><span class="u">stoptherace.ai/jobs</span></a></li>
-      <li><a href="/merch"><span class="t">Merch</span><span class="u">stoptherace.ai/merch</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>City Signal chats</h2>
-    <ul>
-      <li><a href="/sf"><span class="t">San Francisco</span><span class="u">stoptherace.ai/sf</span></a></li>
-      <li><a href="/dc"><span class="t">Washington, DC</span><span class="u">stoptherace.ai/dc</span></a></li>
-      <li><a href="/nyc"><span class="t">New York</span><span class="u">stoptherace.ai/nyc</span></a></li>
-      <li><a href="/la"><span class="t">Los Angeles</span><span class="u">stoptherace.ai/la</span></a></li>
-      <li><a href="/chicago"><span class="t">Chicago</span><span class="u">stoptherace.ai/chicago</span></a></li>
-      <li><a href="/philadelphia"><span class="t">Philadelphia</span><span class="u">stoptherace.ai/philadelphia</span></a></li>
-      <li><a href="/berlin"><span class="t">Berlin</span><span class="u">stoptherace.ai/berlin</span></a></li>
-      <li><a href="/seattle"><span class="t">Seattle</span><span class="u">stoptherace.ai/seattle</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>Working groups</h2>
-    <ul>
-      <li><a href="/california-working-group"><span class="t">California working group</span><span class="u">stoptherace.ai/california-working-group</span></a></li>
-      <li><a href="/federal-working-group"><span class="t">Federal working group</span><span class="u">stoptherace.ai/federal-working-group</span></a></li>
-      <li><a href="/pressuring-labs-working-group"><span class="t">Pressuring labs working group</span><span class="u">stoptherace.ai/pressuring-labs-working-group</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>Blog</h2>
-    <ul>
-      <li><a href="https://stoptheairace.substack.com/" target="_blank" rel="noopener"><span class="t">Stop The AI Race blog</span><span class="u">stoptheairace.substack.com</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>Documents</h2>
-    <ul>
-      <li><a href="/calldoc"><span class="t">Weekly Call Action Doc</span><span class="u">stoptherace.ai/calldoc</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>Press</h2>
-    <ul>
-      <li><a href="/press"><span class="t">Press coverage</span><span class="u">stoptherace.ai/press</span></a></li>
-      <li><a href="/mediakit"><span class="t">Media kit</span><span class="u">stoptherace.ai/mediakit</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
     <h2>Current Campaigns / Future Protests</h2>
     <ul>
-      <li><a href="/hungerstrike"><span class="t">(Current) Hunger Strike at Anthropic</span><span class="u">stoptherace.ai/hungerstrike</span></a></li>
-      <li><a href="https://aitreaty.now/" target="_blank" rel="noopener"><span class="t">(Future) AI Treaty March 2027</span><span class="u">aitreaty.now</span></a></li>
-    </ul>
-  </section>
-  <section class="group reveal">
-    <h2>Previous Campaigns / Protests</h2>
-    <ul>
-      <li><a href="/occupy"><span class="t">Occupy OpenAI</span><span class="u">stoptherace.ai/occupy</span></a></li>
-      <li><a href="https://theprotest.ai/" target="_blank" rel="noopener"><span class="t">The AI Protest (July 11)</span><span class="u">theprotest.ai</span></a></li>
-      <li><a href="https://aitreatymarch.org/" target="_blank" rel="noopener"><span class="t">The AI Treaty March (Nov 14)</span><span class="u">aitreatymarch.org</span></a></li>
+      <li><span class="t">(Current) Hunger Strike at Anthropic:</span> <a href="/hungerstrike">stoptherace.ai/hungerstrike</a></li>
+      <li><span class="t">(Future) AI Treaty March 2027:</span> <a href="https://aitreaty.now/" target="_blank" rel="noopener">aitreaty.now</a></li>
     </ul>
   </section>
   <section class="group reveal">
     <h2>Community</h2>
     <ul>
-      <li><a href="/signal"><span class="t">Signal group</span><span class="u">stoptherace.ai/signal</span></a></li>
-      <li><a href="/discussion"><span class="t">Signal discussion group</span><span class="u">stoptherace.ai/discussion</span></a></li>
-      <li><a href="https://luma.com/stop-the-ai-race" target="_blank" rel="noopener"><span class="t">Events on Luma</span><span class="u">luma.com/stop-the-ai-race</span></a></li>
-      <li><a href="https://www.instagram.com/stoptherace.ai" target="_blank" rel="noopener"><span class="t">Instagram</span><span class="u">instagram.com/stoptherace.ai</span></a></li>
-      <li><a href="https://www.tiktok.com/@stoptherace.ai" target="_blank" rel="noopener"><span class="t">TikTok</span><span class="u">tiktok.com/@stoptherace.ai</span></a></li>
+      <li><span class="t">Signal group:</span> <a href="/signal">stoptherace.ai/signal</a></li>
+      <li><span class="t">Signal discussion group:</span> <a href="/discussion">stoptherace.ai/discussion</a></li>
+      <li><span class="t">Events on Luma:</span> <a href="https://luma.com/stop-the-ai-race" target="_blank" rel="noopener">luma.com/stop-the-ai-race</a></li>
+      <li><span class="t">Instagram:</span> <a href="https://www.instagram.com/stoptherace.ai" target="_blank" rel="noopener">instagram.com/stoptherace.ai</a></li>
+      <li><span class="t">TikTok:</span> <a href="https://www.tiktok.com/@stoptherace.ai" target="_blank" rel="noopener">tiktok.com/@stoptherace.ai</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>City Signal chats</h2>
+    <ul>
+      <li><span class="t">San Francisco:</span> <a href="/sf">stoptherace.ai/sf</a></li>
+      <li><span class="t">Washington, DC:</span> <a href="/dc">stoptherace.ai/dc</a></li>
+      <li><span class="t">New York:</span> <a href="/nyc">stoptherace.ai/nyc</a></li>
+      <li><span class="t">Los Angeles:</span> <a href="/la">stoptherace.ai/la</a></li>
+      <li><span class="t">Chicago:</span> <a href="/chicago">stoptherace.ai/chicago</a></li>
+      <li><span class="t">Philadelphia:</span> <a href="/philadelphia">stoptherace.ai/philadelphia</a></li>
+      <li><span class="t">Berlin:</span> <a href="/berlin">stoptherace.ai/berlin</a></li>
+      <li><span class="t">Seattle:</span> <a href="/seattle">stoptherace.ai/seattle</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Working groups</h2>
+    <ul>
+      <li><span class="t">California working group:</span> <a href="/california-working-group">stoptherace.ai/california-working-group</a></li>
+      <li><span class="t">Federal working group:</span> <a href="/federal-working-group">stoptherace.ai/federal-working-group</a></li>
+      <li><span class="t">Pressuring labs working group:</span> <a href="/pressuring-labs-working-group">stoptherace.ai/pressuring-labs-working-group</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Documents</h2>
+    <ul>
+      <li><span class="t">Weekly Call Action Doc:</span> <a href="/calldoc">stoptherace.ai/calldoc</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Blog</h2>
+    <ul>
+      <li><span class="t">Stop The AI Race blog:</span> <a href="https://stoptheairace.substack.com/" target="_blank" rel="noopener">stoptheairace.substack.com</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Press</h2>
+    <ul>
+      <li><span class="t">Press coverage:</span> <a href="/press">stoptherace.ai/press</a></li>
+      <li><span class="t">Media kit:</span> <a href="/mediakit">stoptherace.ai/mediakit</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Website</h2>
+    <ul>
+      <li><span class="t">Stop The AI Race:</span> <a href="/">stoptherace.ai</a></li>
+      <li><span class="t">Join the Movement:</span> <a href="/join">stoptherace.ai/join</a></li>
+      <li><span class="t">Take Action:</span> <a href="/takeaction">stoptherace.ai/takeaction</a></li>
+      <li><span class="t">Grow the Movement:</span> <a href="/grow">stoptherace.ai/grow</a></li>
+      <li><span class="t">Calendar:</span> <a href="/calendar">stoptherace.ai/calendar</a></li>
+      <li><span class="t">Weekly call:</span> <a href="/masscall">stoptherace.ai/masscall</a></li>
+      <li><span class="t">Volunteer form:</span> <a href="/volunteer">stoptherace.ai/volunteer</a></li>
+      <li><span class="t">Jobs:</span> <a href="/jobs">stoptherace.ai/jobs</a></li>
+      <li><span class="t">Merch:</span> <a href="/merch">stoptherace.ai/merch</a></li>
+    </ul>
+  </section>
+  <section class="group reveal">
+    <h2>Previous Campaigns / Protests</h2>
+    <ul>
+      <li><span class="t">Occupy OpenAI:</span> <a href="/occupy">stoptherace.ai/occupy</a></li>
+      <li><span class="t">The AI Protest (July 11):</span> <a href="https://theprotest.ai/" target="_blank" rel="noopener">theprotest.ai</a></li>
+      <li><span class="t">The AI Treaty March (Nov 14):</span> <a href="https://aitreatymarch.org/" target="_blank" rel="noopener">aitreatymarch.org</a></li>
     </ul>
   </section>
 </main>
