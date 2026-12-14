@@ -75,6 +75,14 @@
   color: #ff3333;
 }
 
+/* Textareas don't inherit the page colour, so long answers would be black on black. */
+.ashby-application-form-input-textarea,
+.ashby-application-form-input-text {
+  color: #f0ece4;
+  caret-color: #f0ece4;
+  -webkit-text-fill-color: #f0ece4;
+}
+
 .ashby-application-form-submit-button {
   font-family: "IBM Plex Mono", monospace;
   font-weight: 600;
