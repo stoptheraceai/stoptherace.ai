@@ -3,10 +3,25 @@
 <head>
 <link rel="icon" type="image/jpeg" href="/favicon.jpeg">
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=https://luma.com/dec14">
 <title>Redirecting...</title>
+<script>
+// Weekly mass call: send visitors to the next call that hasn't ended yet.
+// Add new calls at the bottom, with `end` as the call's end time in UTC.
+var calls = [
+  { end: '2026-12-22T01:30:00Z', url: 'https://luma.com/4x2bg2l7' }, // Dec 21, 5pm PT
+  { end: '2026-12-29T01:30:00Z', url: 'https://luma.com/oxmur967' }, // Dec 28, 5pm PT
+  { end: '2027-01-05T01:30:00Z', url: 'https://luma.com/b5gy1br8' }  // Jan 4, 5pm PT
+];
+var fallback = 'https://luma.com/stop-the-ai-race';
+var target = fallback;
+for (var i = 0; i < calls.length; i++) {
+  if (Date.now() < Date.parse(calls[i].end)) { target = calls[i].url; break; }
+}
+location.replace(target);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://luma.com/stop-the-ai-race"></noscript>
 </head>
 <body>
-<p>Redirecting to <a href="https://luma.com/dec14">Mass Call</a>...</p>
+<p>Redirecting to the <a href="https://luma.com/stop-the-ai-race">Mass Call</a>...</p>
 </body>
 </html>
